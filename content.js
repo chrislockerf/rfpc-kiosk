@@ -1852,7 +1852,12 @@ window.RFPC_CONTENT = {
               vid: "assets/dp-ninjapoc.mp4",
             },
             { name: "Team-Up Early", detail: "Qualify Wolverine and Colossus between Battles." },
-            { name: "Regeneration", detail: "Three DEADPOOL completions light the left outlane save." },
+            {
+              name: "Regeneration",
+              detail: "Three DEADPOOL completions light the left outlane save.",
+              img: "assets/dp-regen.jpg",
+              vid: "assets/dp-regen.mp4",
+            },
           ],
         },
         {
