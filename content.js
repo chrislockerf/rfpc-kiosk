@@ -1867,7 +1867,12 @@ window.RFPC_CONTENT = {
           kicker: "House Advice",
           boxes: [
             { name: "Stack Ninja", detail: "Ninja Multiball stacks with Battles and Quests — lock up before you start one." },
-            { name: "Lil’ Deadpool In Battle", detail: "Start Lil’ Deadpool while a Battle is running." },
+            {
+              name: "Lil’ Deadpool In Battle",
+              detail: "Start Lil’ Deadpool while a Battle is running.",
+              img: "assets/dp-lil-battle.jpg",
+              vid: "assets/dp-lil-battle.mp4",
+            },
             { name: "Playfield X", detail: "Ricochet the SNIKT target to the right ramp for up to 5×." },
             {
               name: "Ninjapocalypse",
