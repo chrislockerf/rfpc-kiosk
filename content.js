@@ -1756,7 +1756,13 @@ window.RFPC_CONTENT = {
               target: "Center Loop",
               detail: "Four loops light it: 45 seconds of growing spinner value. Bumpers add to it, and the BOOM button gives a Berserker Boom.",
             },
-            { name: "Weapons & Ninja Stars", target: "White Shots → Scoop", detail: "25 weapons or 50 Ninja Stars light an extra ball." },
+            {
+              name: "Weapons & Ninja Stars",
+              target: "White Shots → Scoop",
+              detail: "25 weapons or 50 Ninja Stars light an extra ball.",
+              img: "assets/dp-weapons.jpg",
+              vid: "assets/dp-weapons.mp4",
+            },
             { name: "DEADPOOL & Mystery", target: "Standups → Scoop", detail: "DEAD lights a Battle, POOL lights a lock, DEADPOOL lights Mystery." },
             {
               name: "Bonus X",
