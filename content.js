@@ -1605,6 +1605,8 @@ window.RFPC_CONTENT = {
               { label: "Boom", target: "Highest Shot", desc: "Instantly collect the top lit shot." },
               { label: "Super Boom", target: "Everything", desc: "Bank four BOOMs to collect every lit shot." },
             ],
+            img: "assets/dp-boom.jpg",
+            vid: "assets/dp-boom.mp4",
           },
           wizard: {
             kicker: "The End Game",

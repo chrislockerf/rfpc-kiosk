@@ -261,11 +261,24 @@ class Component extends DCLogic {
         h("div", { key: "b" + i, style: { fontFamily: "var(--font-mono)", fontSize: "19px", color: "var(--accent-bright)" } }, r.target),
         h("div", { key: "c" + i, style: { fontSize: "22px", lineHeight: 1.3, color: "var(--text-body)" } }, r.desc),
       ]), [])));
-    const detailRows = (leadTxt, rows, cols, footer, layout) => fit(h(React.Fragment, null,
-      leadTxt ? h("p", { key: "l", style: { margin: "0 0 var(--sp-4)", fontSize: "var(--t-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: "48ch" } }, leadTxt) : null,
-      layout === "table" ? simpleTable(rows) :
-      h("div", { key: "r", style: (cols === 2 || layout === "columns" || layout === "columns3") ? { display: "grid", gridTemplateColumns: layout === "columns3" ? "1fr 1fr 1fr" : "1fr 1fr", columnGap: "var(--sp-6)", rowGap: 0, alignContent: "start" } : null }, (rows || []).map((r, i) => ShotRow ? h(ShotRow, { key: i, label: r.label, target: r.target }, r.desc) : null)),
-      footLine(footer)));
+    const detailRows = (leadTxt, rows, cols, footer, layout, img, vid) => {
+      const lead = leadTxt ? h("p", { key: "l", style: { margin: "0 0 var(--sp-4)", fontSize: "var(--t-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: "48ch" } }, leadTxt) : null;
+      const body = layout === "table" ? simpleTable(rows) :
+        h("div", { key: "r", style: (cols === 2 || layout === "columns" || layout === "columns3") ? { display: "grid", gridTemplateColumns: layout === "columns3" ? "1fr 1fr 1fr" : "1fr 1fr", columnGap: "var(--sp-6)", rowGap: 0, alignContent: "start" } : null }, (rows || []).map((r, i) => ShotRow ? h(ShotRow, { key: i, label: r.label, target: r.target }, r.desc) : null));
+      return fit(h(React.Fragment, null,
+        img
+          ? h("div", { key: "m", style: { display: "flex", alignItems: "center", gap: "var(--sp-6)" } }, [
+              circleMedia(img, vid, { width: 130, height: 130, borderRadius: "50%", objectFit: "cover", flex: "none", boxShadow: "var(--shadow-panel), 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent)" }, "c"),
+              h("div", { key: "x", style: { flex: 1, minWidth: 0 } }, [lead, body])])
+          : [lead, body],
+        footLine(footer)));
+    };
+    // rundown-section teaser: optional circle photo beside the lead line
+    const leadTeaser = (sec) => sec.img
+      ? h("div", { style: { display: "flex", alignItems: "center", gap: "var(--sp-4)" } }, [
+          h("img", { key: "i", src: sec.img, crossOrigin: "anonymous", onError: this._imgRetry, style: { display: "block", width: 96, height: 96, borderRadius: "50%", objectFit: "cover", flex: "none", boxShadow: "0 0 0 2px var(--accent)" } }),
+          h("span", { key: "t" }, sec.lead)])
+      : sec.lead;
     const wizardDetail = (w) => fit(h(React.Fragment, null,
       h("p", { key: "b", style: { margin: 0, fontSize: "var(--t-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: (w.rows && w.rows.length) ? "none" : "52ch" } }, w.body),
       (w.rows && w.rows.length) ? h("div", { key: "wr", style: { marginTop: "var(--sp-5)", display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: "var(--sp-6)", rowGap: 0, alignContent: "start" } }, w.rows.map((r, i) => ShotRow ? h(ShotRow, { key: i, label: r.label, target: r.target }, r.desc) : null)) : null,
@@ -450,11 +463,11 @@ class Component extends DCLogic {
       if (!KioskShow) return h("div", { style: root });
       const md = page.modes || {}, km = page.keyMultiballs || {}, wz = page.wizard || {}, sk = page.skills || {}, bt = page.button || {}, tt = page.tableTips || {};
       const sections = [
-        { index: 1, kicker: md.kicker, title: md.title, teaser: md.lead, detail: detailRows(null, md.rows, (md.rows || []).length >= 5 ? 2 : 1, md.footer, md.layout) },
-        { index: 2, kicker: km.kicker, title: km.title, teaser: km.lead, detail: detailRows(km.lead, km.rows, 1, km.footer, km.layout) },
+        { index: 1, kicker: md.kicker, title: md.title, teaser: leadTeaser(md), detail: detailRows(null, md.rows, (md.rows || []).length >= 5 ? 2 : 1, md.footer, md.layout, md.img, md.vid) },
+        { index: 2, kicker: km.kicker, title: km.title, teaser: leadTeaser(km), detail: detailRows(km.lead, km.rows, 1, km.footer, km.layout, km.img, km.vid) },
         { index: 3, kicker: wz.kicker, title: wz.title, teaser: wz.name, detail: wizardDetail(wz) },
-        { index: 4, kicker: sk.kicker, title: sk.title, teaser: sk.lead, detail: detailRows(sk.lead, sk.rows, 1, sk.footer, sk.layout) },
-        { index: 5, kicker: bt.kicker, title: bt.title, teaser: bt.lead, detail: detailRows(bt.lead, bt.rows, 1, bt.footer, bt.layout) },
+        { index: 4, kicker: sk.kicker, title: sk.title, teaser: leadTeaser(sk), detail: detailRows(sk.lead, sk.rows, 1, sk.footer, sk.layout, sk.img, sk.vid) },
+        { index: 5, kicker: bt.kicker, title: bt.title, teaser: leadTeaser(bt), detail: detailRows(bt.lead, bt.rows, 1, bt.footer, bt.layout, bt.img, bt.vid) },
         { index: 6, kicker: tt.kicker, title: tt.title, teaser: tt.proTip, detail: tipsDetail(tt) },
       ];
       return h("div", { style: Object.assign({}, root, { paddingTop: "8px", paddingBottom: "8px" }) },
