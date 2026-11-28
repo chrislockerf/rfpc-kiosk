@@ -1841,7 +1841,12 @@ window.RFPC_CONTENT = {
             { name: "Stack Ninja", detail: "Ninja Multiball stacks with Battles and Quests — lock up before you start one." },
             { name: "Lil’ Deadpool In Battle", detail: "Start Lil’ Deadpool while a Battle is running." },
             { name: "Playfield X", detail: "Ricochet the SNIKT target to the right ramp for up to 5×." },
-            { name: "Ninjapocalypse", detail: "Right orbit → right ramp grabs 10 Ninja Stars before Ninja Multiball." },
+            {
+              name: "Ninjapocalypse",
+              detail: "Right orbit → right ramp grabs 10 Ninja Stars before Ninja Multiball.",
+              img: "assets/dp-ninjapoc.jpg",
+              vid: "assets/dp-ninjapoc.mp4",
+            },
             { name: "Team-Up Early", detail: "Qualify Wolverine and Colossus between Battles." },
             { name: "Regeneration", detail: "Three DEADPOOL completions light the left outlane save." },
           ],
