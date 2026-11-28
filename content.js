@@ -1569,6 +1569,8 @@ window.RFPC_CONTENT = {
               { label: "Playfield X", target: "SNIKT → Right Ramp", desc: "Ricochet off SNIKT onto the ramp for up to 5×." },
               { label: "Katanarama Time", target: "Both Ramps", desc: "Three diamonds on each ramp: 30 seconds of big shots." },
             ],
+            img: "assets/dp-villains.jpg",
+            vid: "assets/dp-villains.mp4",
           },
           keyMultiballs: {
             kicker: "Balls Everywhere",
