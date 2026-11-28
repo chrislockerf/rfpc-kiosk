@@ -1739,7 +1739,13 @@ window.RFPC_CONTENT = {
           key: "otherScoring",
           kicker: "Everything Else",
           boxes: [
-            { name: "Katanarama Time", target: "Both Ramps", detail: "Three diamonds on each ramp start 30 seconds of 1M+ orbits and ramps." },
+            {
+              name: "Katanarama Time",
+              target: "Both Ramps",
+              detail: "Three diamonds on each ramp start 30 seconds of 1M+ orbits and ramps.",
+              img: "assets/dp-katana.jpg",
+              vid: "assets/dp-katana.mp4",
+            },
             {
               name: "Colossal Jackpot",
               target: "U-Turn",
