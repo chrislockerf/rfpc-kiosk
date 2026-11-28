@@ -1618,13 +1618,18 @@ window.RFPC_CONTENT = {
             chip: "◆ M. Rex · Clones · Mechsuit",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Every three DEADPOOL completions light the Regeneration ball save.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Light it three ways, then shoot the scoop to collect it.",
             rows: [
-              { name: "Lil’ Deadpool In Battle", body: "Start Lil’ Deadpool while a Battle is running." },
-              { name: "Ninjapocalypse", body: "Right orbit → right ramp grabs 10 Ninja Stars at once." },
+              { name: "25 Weapons", body: "Shoot white shots, then cash them out at the scoop. 25 weapons lights Extra Ball." },
+              { name: "50 Ninja Stars", body: "Bumpers light blue shots — each one collects a Ninja Star. 50 stars lights Extra Ball." },
+              { name: "Mystery", body: "Spell DEADPOOL to light Mystery at the scoop. Extra Ball is a rare award." },
+              { name: "Collect It", body: "A lit Extra Ball is collected at the scoop." },
             ],
+            img: "assets/dp-extraball.jpg",
+            vid: "assets/dp-extraball.mp4",
           },
         },
         {
@@ -1680,6 +1685,8 @@ window.RFPC_CONTENT = {
               name: "Light A Quest",
               target: "Right Orbit → Scoop",
               detail: "Right orbit advances the truck. Collect 3 orange chimichangas (+1 per Quest), then the scoop.",
+              img: "assets/dp-lightquest.jpg",
+              vid: "assets/dp-lightquest.mp4",
             },
             {
               name: "T-Rex Quest",
@@ -1788,11 +1795,15 @@ window.RFPC_CONTENT = {
               name: "Colossal Jackpot",
               target: "U-Turn",
               detail: "Two shots through the U-turn light it. Strong U-turn hits double it, and Playfield X multiplies it.",
+              img: "assets/dp-colossal.jpg",
+              vid: "assets/dp-colossal.mp4",
             },
             {
               name: "Berserker Rage",
               target: "Center Loop",
               detail: "Four loops light it: 45 seconds of growing spinner value. Bumpers add to it, and the BOOM button gives a Berserker Boom.",
+              img: "assets/dp-berserker.jpg",
+              vid: "assets/dp-berserker.mp4",
             },
             {
               name: "Weapons & Ninja Stars",
@@ -1801,7 +1812,13 @@ window.RFPC_CONTENT = {
               img: "assets/dp-weapons.jpg",
               vid: "assets/dp-weapons.mp4",
             },
-            { name: "DEADPOOL & Mystery", target: "Standups → Scoop", detail: "DEAD lights a Battle, POOL lights a lock, DEADPOOL lights Mystery." },
+            {
+              name: "DEADPOOL & Mystery",
+              target: "Standups → Scoop",
+              detail: "DEAD lights a Battle, POOL lights a lock, DEADPOOL lights Mystery.",
+              img: "assets/dp-mystery.jpg",
+              vid: "assets/dp-mystery.mp4",
+            },
             {
               name: "Bonus X",
               target: "Top BAM! Lanes",

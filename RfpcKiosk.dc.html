@@ -274,11 +274,11 @@ class Component extends DCLogic {
         footLine(footer)));
     };
     // rundown-section teaser: optional circle photo beside the lead line
-    const leadTeaser = (sec) => sec.img
+    const leadTeaser = (sec, txt) => sec.img
       ? h("div", { style: { display: "flex", alignItems: "center", gap: "var(--sp-4)" } }, [
           h("img", { key: "i", src: sec.img, crossOrigin: "anonymous", onError: this._imgRetry, style: { display: "block", width: 96, height: 96, borderRadius: "50%", objectFit: "cover", flex: "none", boxShadow: "0 0 0 2px var(--accent)" } }),
-          h("span", { key: "t" }, sec.lead)])
-      : sec.lead;
+          h("span", { key: "t" }, txt !== undefined ? txt : sec.lead)])
+      : (txt !== undefined ? txt : sec.lead);
     const wizardDetail = (w) => fit(h(React.Fragment, null,
       h("p", { key: "b", style: { margin: 0, fontSize: "var(--t-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: (w.rows && w.rows.length) ? "none" : "52ch" } }, w.body),
       (w.rows && w.rows.length) ? h("div", { key: "wr", style: { marginTop: "var(--sp-5)", display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: "var(--sp-6)", rowGap: 0, alignContent: "start" } }, w.rows.map((r, i) => ShotRow ? h(ShotRow, { key: i, label: r.label, target: r.target }, r.desc) : null)) : null,
@@ -286,14 +286,24 @@ class Component extends DCLogic {
       h("div", { key: "sp", style: { flex: 1 } }),
       (Chip && w.chip) ? h(Chip, { key: "c", tone: "brass", style: { alignSelf: "flex-start" } }, w.chip) : null,
       footLine(w.footer)));
-    const tipsDetail = (t) => fit(h(React.Fragment, null,
-      h("div", { key: "rows", style: { display: "flex", flexDirection: "column", gap: "var(--sp-4)" } },
-        t.rows.map((r, i) => h("div", { key: i },
-          h("span", { style: { fontFamily: "var(--font-marquee)", fontWeight: "var(--w-bold)", textTransform: "uppercase", color: "var(--text-strong)", fontSize: "var(--t-h2)" } }, r.name),
-          h("span", { style: { color: "var(--text-faint)", margin: "0 12px" } }, "\u2014"),
-          h("span", { style: { fontSize: "var(--t-body)", color: "var(--text-body)" } }, r.body)))),
+    const tipsDetail = (t) => {
+      const bul = t.layout === "bullets";
+      const rows = h("div", { key: "rows", style: { display: "flex", flexDirection: "column", gap: "var(--sp-4)", flex: t.img ? 1 : undefined, minWidth: 0 } },
+        t.rows.map((r, i) => h("div", { key: i, style: bul ? { display: "flex", gap: 12, alignItems: "baseline" } : null },
+          bul ? h("span", { key: "b", style: { color: "var(--accent-bright)", fontSize: "22px", flex: "none" } }, "\u25C6") : null,
+          h("div", { key: "t" },
+            h("span", { style: { fontFamily: "var(--font-marquee)", fontWeight: "var(--w-bold)", textTransform: "uppercase", color: "var(--text-strong)", fontSize: "var(--t-h2)" } }, r.name),
+            h("span", { style: { color: "var(--text-faint)", margin: "0 12px" } }, "\u2014"),
+            h("span", { style: { fontSize: "var(--t-body)", color: "var(--text-body)" } }, r.body)))));
+      return fit(h(React.Fragment, null,
+      t.img
+        ? h("div", { key: "m", style: { display: "flex", alignItems: "center", gap: "var(--sp-6)" } }, [
+            circleMedia(t.img, t.vid, { width: 130, height: 130, borderRadius: "50%", objectFit: "cover", flex: "none", boxShadow: "var(--shadow-panel), 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent)" }, "c"),
+            rows])
+        : rows,
       h("div", { key: "sp", style: { flex: 1 } }),
       h("p", { key: "pt", className: "rfpc-foot-tip", style: { margin: "var(--sp-4) 0 0", fontSize: "var(--t-lead)", color: "var(--text-strong)" } }, t.footer || t.proTip)));
+    };
 
     // ---------- OVERVIEW: the floor ----------
     const overviewFn = (featured) => () => h("div", { style: root },
@@ -468,7 +478,7 @@ class Component extends DCLogic {
         { index: 3, kicker: wz.kicker, title: wz.title, teaser: wz.name, detail: wizardDetail(wz) },
         { index: 4, kicker: sk.kicker, title: sk.title, teaser: leadTeaser(sk), detail: detailRows(sk.lead, sk.rows, 1, sk.footer, sk.layout, sk.img, sk.vid) },
         { index: 5, kicker: bt.kicker, title: bt.title, teaser: leadTeaser(bt), detail: detailRows(bt.lead, bt.rows, 1, bt.footer, bt.layout, bt.img, bt.vid) },
-        { index: 6, kicker: tt.kicker, title: tt.title, teaser: tt.proTip, detail: tipsDetail(tt) },
+        { index: 6, kicker: tt.kicker, title: tt.title, teaser: leadTeaser(tt, tt.proTip), detail: tipsDetail(tt) },
       ];
       return h("div", { style: Object.assign({}, root, { paddingTop: "8px", paddingBottom: "8px" }) },
         h(KioskShow, { sections: sections, columns: 3, storageKey: seedFresh("rfpc-spot-" + m.game), introMs: spotIntroMs, holdMs: boxHoldMs, gapMs: spotGapMs, expandMs: spotExpandMs, paused: this.state.paused }));
