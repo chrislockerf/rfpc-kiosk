@@ -1725,6 +1725,8 @@ window.RFPC_CONTENT = {
               name: "Megakrakolodonus Rex",
               target: "The Scoop",
               detail: "Win both Quests and play Sauron Multiball. Blue shots reveal the weak spot, then 10 seconds to hit the Lil’ Deadpool target — 15 hits win.",
+              img: "assets/dp-megak.jpg",
+              vid: "assets/dp-megak.mp4",
             },
             {
               name: "Clone Multiball",
@@ -1737,6 +1739,8 @@ window.RFPC_CONTENT = {
               name: "The Final Battle",
               target: "Team-Up Shots",
               detail: "Hit all four Team-Up shots in 45 seconds, then a 70-second multiball — the Final Shot scores big in the last 15 seconds. Win it for Special.",
+              img: "assets/dp-final.jpg",
+              vid: "assets/dp-final.mp4",
             },
           ],
         },
