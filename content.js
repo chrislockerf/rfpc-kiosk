@@ -1724,6 +1724,8 @@ window.RFPC_CONTENT = {
               name: "Clone Multiball",
               target: "The Scoop",
               detail: "Win all three Level 2 Battles. Four blue shots start a hidden 10M hurry-up; each must be relit by a different blue shot.",
+              img: "assets/dp-clone.jpg",
+              vid: "assets/dp-clone.mp4",
             },
             {
               name: "The Final Battle",
