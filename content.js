@@ -1695,6 +1695,8 @@ window.RFPC_CONTENT = {
               name: "Lil’ Deadpool Multiball",
               target: "OOF Drops",
               detail: "Drop the OOF targets, then hit the standup twice (+1 per mode). The 500K hurry-up locks in as the jackpot when you hit the drops; lock a ball for 500K-per-spin spinner supers.",
+              img: "assets/dp-lil.jpg",
+              vid: "assets/dp-lil.mp4",
             },
             {
               name: "Lil’ Deadpool Frenzy",
