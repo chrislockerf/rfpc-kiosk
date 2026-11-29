@@ -2375,6 +2375,8 @@ window.RFPC_CONTENT = {
               objective: "Your best three combos set the starting jackpot.",
               jackpots: "Red jackpots light the Overlord for the Combotron Jackpot.",
               tip: "Build big combos first — direct hits to the Overlord’s back targets cash them at 5×.",
+              img: "assets/foo-combotron.jpg",
+              vid: "assets/foo-combotron.mp4",
             },
           ],
         },
