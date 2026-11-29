@@ -2312,7 +2312,8 @@ window.RFPC_CONTENT = {
               name: "Bot Frenzy",
               target: "Left Ramp",
               detail: "Third Bot Award. 40 seconds: targets multiply the spinner up to 8×.",
-              img: "assets/foo-side-botfrenzy.jpg",
+              img: "assets/foo-botfrenzy.jpg",
+              vid: "assets/foo-botfrenzy.mp4",
             },
             {
               name: "Supersonic Radio",
