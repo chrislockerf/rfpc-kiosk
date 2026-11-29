@@ -2,6 +2,8 @@ Whenever content.js is edited or re-uploaded — by Claude in this project OR by
 
 After every publish (push to GitHub Pages), list every machine's AbleSign segment timing and the full-loop total in the reply, flagging which ones changed, so Chris can update AbleSign manually.
 
+Standard publish process (standing rule from Chris), every kiosk change, in this order: (1) update the kiosk (GitHub Pages push), (2) update the content site (kiosk artifact d883d43d-32ad-4bef-a57b-01af946e2b15, publish_files patch), (3) update the content document (RFPC Kiosk Content doc, round-trip check), (4) update the timing spreadsheet — "RFPC Kiosk AbleSign Timings" Sheets artifact dcd4b9c5-037c-4ff7-86fd-93645eb6de5d (https://claude.ai/artifact/UGcR5BvgEVffTnR3JzQyrU), workbook node 95673ec6-8109, sheet "AbleSign Timings": columns # | Machine | Time (s) | AbleSign URL, rows 2-10 in loop order, row 11 Full loop =SUM(C2:C10). Write the seconds from AbleSign-URLs.md into C2:C10 (readSheets first for the current revision; add/remove rows if machines change). Do it every publish even if times are unchanged (verify they match).
+
 Timing format: always show segment times and the full-loop total in seconds only (e.g. "636s"), never minutes. In the reply, list machines in loop order with each machine's ?start= URL alongside its time.
 
 Two-way sync (standing rule from Chris): the "RFPC Kiosk Content" Claude Doc (doc 6ef0470b-384d-46bf-b40f-bf65f08bf5e5, tab 016eaa89-df8d) and the live kiosk (content.js) must always match. Any change made directly to content.js / the kiosk must be written back into the doc in the same turn, and any doc edit gets synced into content.js before publishing.
