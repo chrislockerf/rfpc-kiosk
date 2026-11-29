@@ -2117,6 +2117,8 @@ window.RFPC_CONTENT = {
               { label: "Secret Skills", target: "Two Hidden", desc: "Left outlane: 5M and Overdrive. Left inlane: 2.5M and a ball save." },
               { label: "Radio", target: "Radio Target", desc: "Flip, then hit a radio target: 1M, the dial advances and a mystery award scores." },
             ],
+            img: "assets/foo-skillshot.jpg",
+            vid: "assets/foo-skillshot.mp4",
           },
           button: {
             kicker: "Charge it first",
