@@ -2280,7 +2280,8 @@ window.RFPC_CONTENT = {
               name: "Austin",
               target: "3 or 6 Cities",
               detail: "Times Like These: red shots score jackpots that grow with every one-try city. The super sits on a blue shot that moves when you hit the Overlord; a 5× super adds a ball.",
-              img: "assets/foo-city-austin.jpg",
+              img: "assets/foo-austin.jpg",
+              vid: "assets/foo-austin.mp4",
             },
             {
               name: "D.C.",
