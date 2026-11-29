@@ -2130,6 +2130,8 @@ window.RFPC_CONTENT = {
               { label: "Yellow", target: "8 Hits", desc: "One use." },
               { label: "Green · Red", target: "+4 Hits Each", desc: "Two uses, then three." },
             ],
+            img: "assets/foo-ufo.jpg",
+            vid: "assets/foo-ufo.mp4",
           },
           wizard: {
             kicker: "The End Game",
