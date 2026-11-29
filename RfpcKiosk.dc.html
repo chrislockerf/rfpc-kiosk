@@ -57,6 +57,23 @@ class Component extends DCLogic {
     setTimeout(() => { el.src = base + "?r=" + Date.now(); }, 350 * (n + 1));
   };
 
+  // video counterpart of _imgRetry: reload with a cache-bust and backoff (max 5)
+  _vidReload = (el) => {
+    if (!el || !el.dataset) return;
+    const n = +(el.dataset.retry || 0);
+    if (n >= 5) return;
+    el.dataset.retry = String(n + 1);
+    const base = (el.getAttribute("src") || "").split("?")[0];
+    el.src = base + "?r=" + Date.now();
+    try { el.load(); } catch (e) {}
+    const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {});
+  };
+  _vidRetry = (ev) => {
+    const el = ev.currentTarget || ev.target;
+    const n = +((el && el.dataset && el.dataset.retry) || 0);
+    setTimeout(() => this._vidReload(el), 350 * (n + 1));
+  };
+
   componentDidMount() {
     this._onKey = (e) => {
       const t = e.target;
@@ -519,12 +536,26 @@ class Component extends DCLogic {
     ]));
     const mbHeader = (txt) => h("div", { className: "rfpc-eyebrow", style: { color: "var(--accent-bright)", fontSize: "24px", marginBottom: 8 } }, txt);
     const mbBody = (txt) => h("p", { style: { margin: 0, fontSize: "var(--t-body)", lineHeight: "var(--lh-body)", color: "var(--text-body)" } }, txt || "");
-    // circle media: looping muted video when the box has `vid` (photo = poster), else the photo
-    const circleMedia = (img, vid, style, key) => vid
-      ? h("video", { key: key, src: vid, poster: img || undefined, autoPlay: true, loop: true, muted: true, playsInline: true, preload: "auto",
-          ref: (el) => { if (!el) return; el.muted = true; el.defaultMuted = true; el.setAttribute("muted", ""); const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); },
-          style: style })
-      : h("img", { key: key, src: img, crossOrigin: "anonymous", onError: this._imgRetry, style: style });
+    // circle media: the still photo always renders; when the box has `vid`, a looping
+    // muted video sits on top and fades in only once it is actually playing, so a
+    // dropped/failed video download leaves the still showing instead of a blank circle.
+    const circleMedia = (img, vid, style, key) => {
+      if (!vid) return h("img", { key: key, src: img, crossOrigin: "anonymous", onError: this._imgRetry, style: style });
+      const fill = { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", display: "block" };
+      return h("div", { key: key, style: Object.assign({}, style, { position: "relative", overflow: "hidden" }) }, [
+        img ? h("img", { key: "p", src: img, crossOrigin: "anonymous", onError: this._imgRetry, style: fill }) : null,
+        h("video", { key: "v", src: vid, autoPlay: true, loop: true, muted: true, playsInline: true, preload: "auto",
+          onPlaying: (ev) => { ev.currentTarget.style.opacity = "1"; },
+          onError: this._vidRetry,
+          ref: (el) => {
+            if (!el || el.dataset.wired) return;
+            el.dataset.wired = "1"; el.muted = true; el.defaultMuted = true; el.setAttribute("muted", "");
+            const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {});
+            // watchdog: not playing after 4s -> reload once (cache-busted)
+            setTimeout(() => { if (el.isConnected && el.style.opacity !== "1") this._vidReload(el); }, 4000);
+          },
+          style: Object.assign({}, fill, { opacity: 0, transition: "opacity .3s" }) })]);
+    };
     const mbDetail = (b, lb) => fit(h(React.Fragment, null,
       targetChip(b.target),
       h("div", { key: "grid", style: { display: "grid", gridTemplateColumns: b.img ? "auto 1fr 1fr" : "1fr 1fr", gap: "var(--sp-8)", flex: 1, minHeight: 0 } }, [
