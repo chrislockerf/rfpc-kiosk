@@ -2195,7 +2195,8 @@ window.RFPC_CONTENT = {
               name: "How To Mod",
               target: "Drops → Paddle",
               detail: "Hit a drop to lock in the blinking mod. Clear all three, then hit the paddle within about 10 seconds.",
-              img: "assets/foo-mod-van.jpg",
+              img: "assets/foo-modvan.jpg",
+              vid: "assets/foo-modvan.mp4",
             },
             { name: "Engine", target: "More Time", detail: "+20 seconds on the next van mode, plus 10 more per level." },
             {
