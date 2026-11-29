@@ -2281,7 +2281,8 @@ window.RFPC_CONTENT = {
               name: "D.C.",
               target: "3 or 6 Cities",
               detail: "Holding Poison: band shots score jackpots and the drops light a super at each. Right-side supers add a ball, left-side supers pay 2×; all six start victory laps.",
-              img: "assets/foo-city-dc.jpg",
+              img: "assets/foo-dc.jpg",
+              vid: "assets/foo-dc.mp4",
             },
             {
               name: "FooBot Multiball",
