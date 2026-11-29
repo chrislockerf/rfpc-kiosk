@@ -2362,7 +2362,8 @@ window.RFPC_CONTENT = {
               objective: "Score jackpots, then the Super. Starting it earns the FooBot head.",
               jackpots: "Complete the upper playfield again; the secret files target collects the Super.",
               tip: "After it ends, the secret files target pays fresh jackpots for 30 seconds.",
-              img: "assets/foo-mb-area51.jpg",
+              img: "assets/foo-area51.jpg",
+              vid: "assets/foo-area51.mp4",
             },
             {
               name: "Combotron Multiball",
