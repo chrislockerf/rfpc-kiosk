@@ -2156,7 +2156,8 @@ window.RFPC_CONTENT = {
               name: "Chicago",
               target: "Hurry-Up",
               detail: "Something From Nothing: a 3.5M hurry-up spreads to nearby shots if you’re slow. Clear every arrow to boost it.",
-              img: "assets/foo-city-chicago.png",
+              img: "assets/foo-chicago.jpg",
+              vid: "assets/foo-chicago.mp4",
             },
             {
               name: "New York",
