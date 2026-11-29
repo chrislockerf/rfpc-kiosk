@@ -2288,7 +2288,8 @@ window.RFPC_CONTENT = {
               name: "FooBot Multiball",
               target: "Left Ramp",
               detail: "Collect all six parts for a 2-ball multiball. Jackpots run 3M–10M; the super multiplies all six together.",
-              img: "assets/foo-wiz-foobot.jpg",
+              img: "assets/foo-foobotmb.jpg",
+              vid: "assets/foo-foobotmb.mp4",
             },
             {
               name: "Toy Time Multiball",
