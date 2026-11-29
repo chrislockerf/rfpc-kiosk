@@ -2338,9 +2338,11 @@ window.RFPC_CONTENT = {
               img: "assets/foo-side-spinner.jpg",
             },
             {
-              name: "Overdrive",
+              name: "Overdrive Save",
               target: "Ball Save",
               detail: "Premium: a post rises at the left outlane — hold the left flipper, then any shot pays 2M+. Radio targets relight it.",
+              img: "assets/foo-overdrive.jpg",
+              vid: "assets/foo-overdrive.mp4",
             },
           ],
         },
