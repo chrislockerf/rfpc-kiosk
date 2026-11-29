@@ -2090,6 +2090,8 @@ window.RFPC_CONTENT = {
               },
               { label: "Combotron", target: "Combo Shots", desc: "Chain combos and cash them at the Overlord." },
             ],
+            img: "assets/foo-van.jpg",
+            vid: "assets/foo-van.mp4",
           },
           keyMultiballs: {
             kicker: "Balls Everywhere",
@@ -2409,7 +2411,7 @@ window.RFPC_CONTENT = {
           key: "strategy",
           kicker: "House Advice",
           boxes: [
-            { name: "Mod The Van", detail: "Level the mods before you start a city.", img: "assets/foo-strat-modulator.jpg" },
+            { name: "Mod The Van", detail: "Level the mods before you start a city.", img: "assets/foo-van2.jpg", vid: "assets/foo-van2.mp4" },
             { name: "One-Try Cities", detail: "Finish each city in one visit to raise Austin’s jackpots." },
             { name: "Climb The Meter", detail: "Three lit passes start 40 seconds of 2×; requalify for 3× — start it before a mode." },
             { name: "Save The Button", detail: "Charge the UFO button for the last shots of a city or wizard." },
