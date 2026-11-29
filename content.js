@@ -2307,6 +2307,8 @@ window.RFPC_CONTENT = {
               name: "Toy Time Multiball",
               target: "Band Combos",
               detail: "Make all six band combos and finish all six cities in one game. Lock a shot at each band member; every jackpot adds a ball.",
+              img: "assets/foo-toytime.jpg",
+              vid: "assets/foo-toytime.mp4",
             },
             {
               name: "The Final Battle",
