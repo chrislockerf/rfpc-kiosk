@@ -2412,7 +2412,12 @@ window.RFPC_CONTENT = {
             { name: "Climb The Meter", detail: "Three lit passes start 40 seconds of 2×; requalify for 3× — start it before a mode." },
             { name: "Save The Button", detail: "Charge the UFO button for the last shots of a city or wizard." },
             { name: "Stack Area 51", detail: "Build Area 51 during an Overlord multiball.", img: "assets/foo-strat-area51.jpg" },
-            { name: "Extra Balls", detail: "Two cities, 10 and 30 bots, or a radio mystery award light it at the Bot Award." },
+            {
+              name: "Extra Balls",
+              detail: "Two cities, 10 and 30 bots, or a radio mystery award light it at the Bot Award.",
+              img: "assets/foo-extraball.jpg",
+              vid: "assets/foo-extraball.mp4",
+            },
           ],
         },
         {
