@@ -26,6 +26,17 @@
   .card .ph { width:110px; height:110px; border-radius:50%; border:2px dashed var(--miss); display:grid; place-items:center; color:var(--miss); font-size:12px; }
   .card .n { font-weight:600; font-size:14px; }
   .card .f { color:var(--muted); font-size:11px; word-break:break-all; }
+  .card { position:relative; }
+  .card video { width:110px; height:110px; object-fit:cover; border-radius:50%; box-shadow:0 0 0 3px var(--c, var(--gold)); background:#000; }
+  .badge { position:absolute; top:8px; left:8px; background:var(--gold); color:#1a1207; font-size:10px; font-weight:700; letter-spacing:.06em; padding:2px 6px; border-radius:4px; }
+  .flag { font-size:12px; color:var(--muted); display:flex; gap:5px; align-items:center; cursor:pointer; margin-top:2px; }
+  .card.flagged { border-color:#e0473a; box-shadow:0 0 0 2px #e0473a inset; }
+  .card.flagged .flag { color:#ff8a7a; font-weight:600; }
+  button { background:var(--gold); color:#1a1207; border:0; border-radius:6px; padding:6px 10px; font-weight:700; font-size:13px; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); font-weight:500; }
+  #flagCount { color:#ff8a7a; font-size:13px; font-weight:600; }
+  body.only-flagged .card:not(.flagged) { display:none; }
+  body.only-video .card:not(.video) { display:none; }
   body.hide-missing .card.missing { display:none; }
   body.only-missing .card:not(.missing) { display:none; }
 </style>
@@ -35,6 +46,11 @@
   <h1>RFPC Kiosk — Image Index</h1>
   <span class="stats" id="stats"></span>
   <label><input type="checkbox" id="onlyMissing"> Only boxes without a photo</label>
+  <label><input type="checkbox" id="onlyVideo"> Only videos</label>
+  <label><input type="checkbox" id="onlyFlagged"> Only flagged</label>
+  <span id="flagCount"></span>
+  <button id="copyFlags" type="button">Copy flagged list</button>
+  <button id="clearFlags" type="button" class="ghost">Clear flags</button>
   <nav id="nav"></nav>
 </header>
 <main id="main"></main>
@@ -45,14 +61,34 @@
   const main = document.getElementById("main"), nav = document.getElementById("nav");
   let total = 0, have = 0;
   const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-  const card = (name, img, shape) => {
-    const c = el("div", "card" + (img ? "" : " missing"));
-    if (img) { const i = el("img", shape === "poster" ? "poster" : shape === "wide" ? "wide" : ""); i.src = img; i.alt = name; i.loading = "lazy"; c.append(i); }
+  // rendering-issue flags: kept in this browser (localStorage), copied out with the button
+  const FKEY = "rfpc-gallery-flags";
+  let flags = {};
+  try { flags = JSON.parse(localStorage.getItem(FKEY) || "{}") || {}; } catch (e) { flags = {}; }
+  const saveFlags = () => { try { localStorage.setItem(FKEY, JSON.stringify(flags)); } catch (e) {} updateCount(); };
+  const updateCount = () => { const n = Object.keys(flags).length; document.getElementById("flagCount").textContent = n ? n + " flagged" : ""; };
+  const card = (name, img, shape, vid, key, label) => {
+    const c = el("div", "card" + (img ? "" : " missing") + (vid ? " video" : ""));
+    if (vid) {
+      const v = el("video"); v.src = vid; if (img) v.poster = img; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute("muted", ""); v.preload = "metadata";
+      c.append(v); c.append(el("span", "badge", "VIDEO"));
+    } else if (img) { const i = el("img", shape === "poster" ? "poster" : shape === "wide" ? "wide" : ""); i.src = img; i.alt = name; i.loading = "lazy"; c.append(i); }
     else c.append(el("div", "ph", "no photo"));
     c.append(el("div", "n", name));
-    if (img) c.append(el("div", "f", img.replace("assets/", "")));
+    if (vid) c.append(el("div", "f", vid.replace("assets/", "")));
+    else if (img) c.append(el("div", "f", img.replace("assets/", "")));
+    if (img || vid) {
+      const lb = el("label", "flag"); const cb = el("input"); cb.type = "checkbox";
+      cb.checked = !!flags[key]; if (cb.checked) c.classList.add("flagged");
+      cb.addEventListener("change", () => {
+        if (cb.checked) flags[key] = { label: label, file: (vid || img).replace("assets/", ""), at: new Date().toISOString().slice(0, 10) }; else delete flags[key];
+        c.classList.toggle("flagged", cb.checked); saveFlags();
+      });
+      lb.append(cb, document.createTextNode("Rendering issue")); c.append(lb);
+    }
     return c;
   };
+  const RUNDOWN = [["modes","Modes & Battles"],["keyMultiballs","Key Multiballs"],["skills","Skill Shots"],["button","Button"],["wizard","Wizard Mode"],["tableTips","Table Tips"]];
   (C.games || []).forEach((g) => {
     const sec = el("section", "game"); sec.id = g.game; sec.style.setProperty("--c", COLORS[g.game] || "");
     sec.append(el("h2", null, g.title));
@@ -60,13 +96,19 @@
     let gt = 0, gh = 0;
     // machine art
     const art = el("div", "grid");
-    [["Cabinet", "assets/" + g.game + "-cabinet-cut.png"], ["Playfield", "assets/" + g.game + "-playfield-cut.png"]].forEach(([n, src]) => art.append(card(n, src, "wide")));
+    [["Cabinet", "assets/" + g.game + "-cabinet-cut.png"], ["Playfield", "assets/" + g.game + "-playfield-cut.png"]].forEach(([n, src]) => art.append(card(n, src, "wide", null, g.game + "|art|" + n, g.title + " > Machine art > " + n)));
     sec.append(el("h3", null, "Machine art (Line-Up page)")); sec.append(art);
     (g.pages || []).forEach((p) => {
+      if (p.key === "rundown") {
+        const rg = el("div", "grid"); let any = false;
+        RUNDOWN.forEach(([k, def]) => { const sct = p[k]; if (!sct || typeof sct !== "object") return; any = true;
+          const nm = sct.title || def; rg.append(card(nm, sct.img, null, sct.vid, g.game + "|rundown|" + k, g.title + " > " + (p.pageTitle || "The Rundown") + " > " + nm)); });
+        if (any) { sec.append(el("h3", null, (p.pageTitle || "The Rundown") + " (section circles)")); sec.append(rg); }
+      }
       const boxes = p.boxes || [];
       if (!boxes.length) return;
       const grid = el("div", "grid");
-      boxes.forEach((b) => { gt++; total++; if (b.img) { gh++; have++; } grid.append(card(b.name, b.img, p.imgShape)); });
+      boxes.forEach((b) => { gt++; total++; if (b.img) { gh++; have++; } grid.append(card(b.name, b.img, p.imgShape, b.vid, g.game + "|" + p.key + "|" + b.name, g.title + " > " + p.pageTitle + " > " + b.name)); });
       sec.append(el("h3", null, p.pageTitle)); sec.append(grid);
     });
     gs.textContent = gh + " of " + gt + " boxes have a photo";
@@ -75,6 +117,17 @@
   });
   document.getElementById("stats").textContent = have + " of " + total + " boxes have a photo";
   document.getElementById("onlyMissing").addEventListener("change", (e) => document.body.classList.toggle("only-missing", e.target.checked));
+  document.getElementById("onlyVideo").addEventListener("change", (e) => document.body.classList.toggle("only-video", e.target.checked));
+  document.getElementById("onlyFlagged").addEventListener("change", (e) => document.body.classList.toggle("only-flagged", e.target.checked));
+  document.getElementById("copyFlags").addEventListener("click", async (e) => {
+    const rows = Object.values(flags).map((f) => "- " + f.label + " (" + f.file + ")");
+    const txt = rows.length ? "Kiosk rendering issues:\n" + rows.join("\n") : "No items flagged.";
+    let ok = false; try { await navigator.clipboard.writeText(txt); ok = true; } catch (err) {}
+    if (!ok) { const ta = el("textarea"); ta.value = txt; document.body.append(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (err) {} ta.remove(); }
+    e.target.textContent = ok ? "Copied!" : "Copy failed"; setTimeout(() => (e.target.textContent = "Copy flagged list"), 1600);
+  });
+  document.getElementById("clearFlags").addEventListener("click", () => { if (!Object.keys(flags).length) return; flags = {}; saveFlags(); document.querySelectorAll(".card.flagged").forEach((c) => { c.classList.remove("flagged"); const cb = c.querySelector(".flag input"); if (cb) cb.checked = false; }); });
+  updateCount();
 </script>
 </body>
 </html>
