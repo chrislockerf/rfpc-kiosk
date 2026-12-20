@@ -204,7 +204,7 @@ window.RFPC_CONTENT = {
       game: "star-wars",
       title: "Star Wars",
       maker: "Stern · 2025",
-      proTip: "Join the Rebellion and defeat the Emperor, Darth Vader and the ever Empire.",
+      proTip: "Join the Rebellion and take down Darth Vader, the Emperor and the evil Empire.",
       pages: [
         {
           pageTitle: "Get To Know The Line-Up",
@@ -222,7 +222,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Game Overview",
           eyebrow: "TL;DR: The Quick Read",
-          proTip: "Every Rebel Mission you play makes that character’s jackpots pay 2×, 3× or 4× in multiball.",
+          proTip: "Play a character’s mission for 2× jackpots in multiball, finish it for 3×, finish their Bonus Mission for 4×.",
           key: "gameoverview",
           intro: "Star Wars: Fall of the Empire marks designer John Borg’s return to the Star Wars license more than 30 years after his very first pinball machine, Data East’s 1992 Star Wars. Built on Stern’s new SPIKE 3 platform, it retells the Original Trilogy and digs into corners of the story earlier Star Wars machines passed over, as Luke and a ragtag band of rebels set out to bring down the Empire.",
           bullets: [
@@ -342,12 +342,16 @@ window.RFPC_CONTENT = {
             note: "Bonus Missions you finish cut the characters needed for Not a Jedi Yet and Ewok Encounter by one each.",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Play missions before multiball — Force Boost multiplies those characters’ jackpots.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Up to 5 extra balls a game — after that each one pays 25M.",
             rows: [
-              { name: "Missions First", body: "Every character you play boosts its jackpots in every multiball." },
-              { name: "Respect Lightspeed", body: "Drain or time out in Lightspeed Escape and that multiball is gone." },
+              { name: "Missions", body: "Finish 2, then 6 Rebel Missions." },
+              { name: "Jabba", body: "Finish your first Jabba Event." },
+              { name: "Dark Side", body: "Make 5 Dark Side Scoring shots." },
+              { name: "TIE Fighters", body: "10, 30 and 60 at the right ramp." },
+              { name: "Collect It", body: "Luke VUK or right ramp — the slingshots swap which is lit." },
             ],
           },
         },
@@ -674,8 +678,11 @@ window.RFPC_CONTENT = {
           boxes: [
             { name: "Missions First", detail: "Every character mission you play boosts its jackpots in every multiball for the rest of the game." },
             { name: "Respect Lightspeed", detail: "Lightspeed Escape is one chance — drain or time out and that multiball is gone." },
-            { name: "Stack Hoth + Lightspeed", detail: "They’re the only two multiballs that stack. Run them together." },
-            { name: "Spell JEDI", detail: "Rip the spinners early; the magnet ball save bails you out of outlane drains." },
+            { name: "Add-A-Ball", detail: "In any multiball, 10 spins in the Sarlacc Pit light the action button to add a ball." },
+            {
+              name: "Spell JEDI",
+              detail: "Rip the spinners to spell JEDI. When the ball rolls into an outlane, press the action button and the magnet throws it back.",
+            },
             { name: "Farm The Start Shot", detail: "In Vader modes the starting shot adds +1× each time — patience pays." },
             { name: "Ion Cannons Early", detail: "Lock 2× multipliers on your favorite shots before the big modes." },
           ],
@@ -740,7 +747,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Rundown",
           eyebrow: "Stern · 2021",
-          proTip: "Batter the building down for Godzilla Multiball — its Super unlocks Monster Zero.",
+          proTip: "Knock the building to 0% and shoot it for Godzilla Multiball. Its Super Jackpot qualifies Monster Zero.",
           key: "rundown",
           modes: {
             kicker: "On The Playfield",
@@ -812,12 +819,16 @@ window.RFPC_CONTENT = {
             chip: "◆ Planet X · Power-Up 8",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Start a Tier 1 Kaiju Battle, then start a multiball on top of it.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Godzilla awards extra balls instantly — no shot to collect.",
             rows: [
-              { name: "Start, Don’t Finish", body: "Starting an objective counts toward Planet X — RAID needs a Tier 2 battle." },
-              { name: "Stack The Battle", body: "Tier 1 battles stack with any multiball — start the battle first." },
+              { name: "Two Cities", body: "Win 2 Kaiju Battles." },
+              { name: "Saucers", body: "Destroy 3 at the UFO bumper." },
+              { name: "Jets", body: "Destroy 10 in Jet Fighter Attack." },
+              { name: "Rampage", body: "12 shots in your first Monster Rampage." },
+              { name: "City Combos", body: "Collect 5." },
             ],
           },
         },
@@ -932,7 +943,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Wizard Modes",
           eyebrow: "Earned, Not Given",
-          proTip: "Score each multiball’s Super Jackpot — that’s what unlocks the two mini-wizards.",
+          proTip: "A Godzilla Super qualifies Monster Zero and a Mechagodzilla Super qualifies Terror. Pick one at Power-Up 4 or 8.",
           key: "miniwizards",
           kicker: "The Big Rounds",
           boxes: [
@@ -1050,15 +1061,19 @@ window.RFPC_CONTENT = {
             },
             { name: "Battle, Then Multiball", detail: "Tier 1 Kaiju Battles stack with multiballs — start the battle first." },
             { name: "Rodan First", detail: "Take Rodan’s 60 seconds of 2× right before Godzilla Multiball." },
-            { name: "Extra Balls", detail: "Win two Kaiju Battles, or get 3 saucers, 10 jets, 12 Rampage shots or five City Combos." },
+            { name: "Heat Ray", detail: "60 center-spinner spins light it. Hold the action button to collect every lit shot." },
             { name: "Win First Try", detail: "A Kaiju Battle’s time bonus drops to a tenth on a second attempt." },
-            { name: "Mothra Saves", detail: "Choose Mothra to light the left outlane when it’s been hungry.", img: "assets/gz-mothra.jpg" },
+            {
+              name: "Pick Mothra",
+              detail: "With an Ally lit, press the right flipper to cycle to Mothra. She lights a left outlane save.",
+              img: "assets/gz-mothra.jpg",
+            },
           ],
         },
         {
           pageTitle: "Now Playing",
           eyebrow: "The Lockedown",
-          proTip: "Reach Planet X, then take on every monster for King of the Monsters.",
+          proTip: "King of the Monsters needs Planet X, Monster Zero or Terror, and Power-Up 8 or 11.",
           key: "hold",
           line: "The city’s yours to save. Go be King of the Monsters.",
         },
@@ -1068,7 +1083,7 @@ window.RFPC_CONTENT = {
           type: "Lingo",
           title: "SDTM",
           text: "Straight Down The Middle. Drains between the flippers, unsaveable. Sad.",
-          footer: "Straight Down The Middle. Drains between the flippers, unsaveable. Sad.",
+          footer: "Nothing you could have done. Probably.",
         },
       ],
     },
@@ -1086,7 +1101,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Get To Know The Line-Up",
           eyebrow: "Stern · 2022",
-          proTip: "The Action Button activates Smart Missiles, 007 Scoring and Swipe-a-Ball.  It’s the game’s #1 scoring tool if used wisely.",
+          proTip: "Six Sean Connery films with four modes each: Villain, Henchman, SPECTRE Weapon and Q Branch.",
           key: "intro",
           credits: [
             { role: "Game Design", names: "George Gomez" },
@@ -1099,7 +1114,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Game Overview",
           eyebrow: "TL;DR: The Quick Read",
-          proTip: "Smart Missiles (Blue Action Button) spot the most valuable shot on the playfield. Collect them and use them wisely.",
+          proTip: "Smart Missiles collect a lit shot for you, and the game picks the hardest one.",
           key: "gameoverview",
           intro: "Designed by George Gomez in his first pinball machine since Deadpool, James Bond 007 takes players on an international espionage journey. Across six assignments, James Bond gets help from the gadgets of the Q Branch as he takes on a wide variety of Villains and Henchmen.",
           bullets: [
@@ -1184,19 +1199,23 @@ window.RFPC_CONTENT = {
             chip: "◆ Four mini-wizards",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Master the Action Button before films — it’s the machine’s #1 scoring tool.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Every mode counts toward the 3-6-12-18 extra balls, Q Branch and SPECTRE included.",
             rows: [
-              { name: "Button First", body: "Learn the Action Button before chasing films." },
-              { name: "Play A Whole Film", body: "Play all four modes from one film and its Bond Woman stays lit across balls." },
+              { name: "Upper Loop", body: "5 shots light it (fewer in a long game)." },
+              { name: "Mode Count", body: "At 3, 6, 12 and 18 modes played." },
+              { name: "Bond… James Bond", body: "Finish it." },
+              { name: "Mystery", body: "A rare award." },
+              { name: "Collect It", body: "The left eject." },
             ],
           },
         },
         {
           pageTitle: "The Movies",
           eyebrow: "Play Them In Any Order",
-          proTip: "Take the time to watch the iconic film clips that accompany each mode.",
+          proTip: "Bumpers or the Goldfinger target change which Villain or Henchman is lit. Pick a film you can finish.",
           key: "movies",
           kicker: "The Six Films",
           imgShape: "poster",
@@ -1288,7 +1307,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Henchmen",
           eyebrow: "Fast, Repeatable Progress",
-          proTip: "Henchmen are the fast, repeatable film progress — lean on them early.",
+          proTip: "Henchmen start at the side ramp, and Villains at the right ramp.",
           key: "henchmen",
           kicker: "Take Out The Muscle",
           chipByFilm: true,
@@ -1380,7 +1399,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Bond Girls",
           eyebrow: "Collect Them At The Upper Loop",
-          proTip: "Bond girls: Pussy Galore - enough said.",
+          proTip: "Pussy Galore — enough said. Each Bond Woman you collect adds +1× to 007 Scoring, up to 7×.",
           key: "bondGirls",
           kicker: "Collect The Allies",
           chipByFilm: true,
@@ -1432,7 +1451,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Q-Branch Toys",
           eyebrow: "Light Them, Then Cash In",
-          proTip: "Q gadgets are gravy — spend them from the scoop, but don’t drain reaching for it. They can’t stack with other modes or multiball.",
+          proTip: "Hit the bumpers, spinner and rocket enough to light Q Branch at the DB5. Only the 2-ball modes block other modes.",
           key: "qbranch",
           kicker: "Spend The Gadgets",
           chipByFilm: true,
@@ -1474,7 +1493,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Multiball Overview",
           eyebrow: "Stern · 2022",
-          proTip: "Start a Villain or Henchmen mode and then stack BirdOne or JetPack Multiball to add to the scoring.",
+          proTip: "Start a Villain or Henchman mode, then stack Bird One or Jetpack on top. Feeding Frenzy blocks Bird One.",
           key: "multiball",
           kicker: "Balls Everywhere",
           labels: { start: "How to Start", objective: "Objective", jackpots: "Jackpots", tips: "Scoring Tips" },
@@ -1537,7 +1556,10 @@ window.RFPC_CONTENT = {
           key: "strategy",
           kicker: "House Advice",
           boxes: [
-            { name: "Extra Balls", detail: "Make upper loop shots, start 3, 6, 12 and 18 modes, or finish Bond… James Bond." },
+            {
+              name: "Undercover Skill Shot",
+              detail: "Hold the left flipper, full plunge, then hit the right ramp within 5 switches for 2.5M and a Smart Missile.",
+            },
             { name: "Play A Whole Film", detail: "Play all four modes from one film and that film’s Bond Woman stays lit across balls." },
             {
               name: "Stack Bird One",
@@ -1545,14 +1567,14 @@ window.RFPC_CONTENT = {
               img: "assets/bond-photo-rocket.jpg",
             },
             { name: "Save Jetpack", detail: "Jetpack is weak alone — always stack it with a Villain or Henchman mode." },
-            { name: "Chase Bond Women", detail: "Each Bond Woman adds +1× to 007 Scoring, up to 7×." },
-            { name: "Pick Your Mode", detail: "Bumpers or the Goldfinger target change the lit villain or henchman — pick a film you can finish." },
+            { name: "MXV Skill Shot", detail: "Full plunge, then right orbit, upper loop and side ramp for 2 Smart Missiles." },
+            { name: "Dragon Tank Save", detail: "5 hits on the Dragon Tank target light an outlane ball save." },
           ],
         },
         {
           pageTitle: "Now Playing",
           eyebrow: "The Lockedown",
-          proTip: "Play all four mini-wizards for MI6 Multiball — yeah right.",
+          proTip: "Finish all six film stages for MI6 Multiball. Yeah, right.",
           key: "hold",
           line: "The most famous secret agent ever. Six iconic films. Push Start.",
         },
@@ -1575,7 +1597,7 @@ window.RFPC_CONTENT = {
       game: "deadpool",
       title: "Deadpool",
       maker: "Stern · 2018",
-      proTip: "Spell BOOM and hold the button — it spots the highest-value shot on the whole playfield.",
+      proTip: "Spell BOOM, then press the action button. It spots the highest-value shot (not the scoop).",
       pages: [
         {
           pageTitle: "Get To Know The Line-Up",
@@ -1592,7 +1614,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Game Overview",
           eyebrow: "TL;DR: The Quick Read",
-          proTip: "Start Lil’ Deadpool while a Battle is running.",
+          proTip: "Battles start at the scoop and Quests at the right orbit. Ninja Multiball stacks with both.",
           key: "gameoverview",
           intro: "Deadpool, based on the Marvel character of the same name, is a George Gomez design released in 2018. The game uses a video game-inspired aesthetic to convey Deadpool’s mischievous nature as he fights against various villains and travels back in time to obtain valuable artifacts, though Mr. Sinister is plotting something even Deadpool might not expect.  Features hilarious callouts and an amazing custom soundtrack of original, Deadpool themed songs.",
           bullets: [
@@ -1607,7 +1629,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Rundown",
           eyebrow: "Stern · 2018",
-          proTip: "Four main multiballs: Ninja, Disco, Mechsuit and Sauron.",
+          proTip: "Three main multiballs: Ninja, Disco and Mechsuit. Win all three Battles for Sauron.",
           key: "rundown",
           modes: {
             kicker: "On The Playfield",
@@ -1687,7 +1709,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Battles",
           eyebrow: "Complete DEAD First",
-          proTip: "Drain mid-Battle and your damage is saved. Draining with the Final Shot lit still wins — tilting doesn’t.",
+          proTip: "Drain mid-Battle and your progress is saved (Deadpool’s health refills). Draining with the Final Shot lit still wins — tilting doesn’t.",
           key: "battles",
           kicker: "Finish Them At The Scoop",
           boxes: [
@@ -1881,7 +1903,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Multiball Overview",
           eyebrow: "Stern · 2018",
-          proTip: "Bank Ninja Stars from the bumpers before Ninja Multiball — they size the jackpots.",
+          proTip: "Bumpers light blue shots, and each one you make is a Ninja Star. Your star count sets the Ninja Multiball jackpots.",
           key: "multiball",
           kicker: "Balls Everywhere",
           labels: { start: "How to Start", objective: "Objective", jackpots: "Jackpots", tips: "Scoring Tips" },
@@ -1931,16 +1953,16 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Strategy & Tips",
           eyebrow: "Play It Smart",
-          proTip: "Ricochet the SNIKT target to the right ramp for up to 5× playfield.",
+          proTip: "Complete BOOM 4 times without using it to light Super Boom, which collects every lit shot.",
           key: "strategy",
           kicker: "House Advice",
           boxes: [
             { name: "Stack Ninja", detail: "Ninja Multiball stacks with Battles and Quests — lock up before you start one." },
             {
-              name: "Lil’ Deadpool In Battle",
-              detail: "Start Lil’ Deadpool while a Battle is running.",
-              img: "assets/dp-lil-battle.jpg",
-              vid: "assets/dp-lil-battle.mp4",
+              name: "Mechsuit",
+              detail: "Cash out 45 weapons at the scoop, then start it with nothing else running.",
+              img: "assets/dp-mech.jpg",
+              vid: "assets/dp-mech.mp4",
             },
             { name: "Playfield X", detail: "Ricochet the SNIKT target to the right ramp for up to 5×." },
             {
@@ -1949,7 +1971,10 @@ window.RFPC_CONTENT = {
               img: "assets/dp-ninjapoc.jpg",
               vid: "assets/dp-ninjapoc.mp4",
             },
-            { name: "Team-Up Early", detail: "Qualify Wolverine and Colossus between Battles." },
+            {
+              name: "Team-Up Early",
+              detail: "Wolverine (center spinner) doubles damage and Colossus (U-turn) doubles points. Qualify them between Battles.",
+            },
             {
               name: "Regeneration",
               detail: "Three DEADPOOL completions light the left outlane save.",
@@ -1971,7 +1996,7 @@ window.RFPC_CONTENT = {
           type: "House Tip",
           title: "Cradle",
           text: "Trap the ball against a raised flipper. Reset, breathe, aim your next shot — then release.",
-          footer: "Trap the ball against a raised flipper. Reset, breathe, aim your next shot — then release.",
+          footer: "Patience is a flipper skill.",
         },
       ],
     },
@@ -2068,7 +2093,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Rundown",
           eyebrow: "Stern · 2023",
-          proTip: "Three Overlord multiballs, plus Area 51 and Combotron.",
+          proTip: "Seven multiballs: three Overlord, Area 51, Combotron, FooBot and Toy Time.",
           key: "rundown",
           modes: {
             kicker: "On The Playfield",
@@ -2141,13 +2166,18 @@ window.RFPC_CONTENT = {
             chip: "◆ Cities · Overlord · FooBot",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Mod the van before you start a city — mods apply to the next van mode.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Every extra ball lights at the Bot Award target.",
             rows: [
-              { name: "Mod First", body: "Mods apply to the next van mode you start." },
-              { name: "One Try", body: "Cities finished in one visit raise Austin’s jackpots." },
+              { name: "Two Cities", body: "Complete 2 van modes." },
+              { name: "Bots", body: "Destroy 10, then 30 spider-bots." },
+              { name: "Radio", body: "A rare mystery award." },
+              { name: "Collect It", body: "The Bot Award target." },
             ],
+            img: "assets/foo-extraball.jpg",
+            vid: "assets/foo-extraball.mp4",
           },
         },
         {
@@ -2239,7 +2269,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Wizard Modes",
           eyebrow: "Clear The Objectives",
-          proTip: "Austin pays more for every city you finished in one try.",
+          proTip: "Three cities light Austin or D.C.; six cities light the other one.",
           key: "wizards",
           kicker: "The Big Finishes",
           boxes: [
@@ -2371,20 +2401,23 @@ window.RFPC_CONTENT = {
             { name: "Mod The Van", detail: "Level the mods before you start a city.", img: "assets/foo-van2.jpg", vid: "assets/foo-van2.mp4" },
             { name: "One-Try Cities", detail: "Finish each city in one visit to raise Austin’s jackpots." },
             { name: "Climb The Meter", detail: "Three lit passes start 40 seconds of 2×; requalify for 3× — start it before a mode." },
-            { name: "Save The Button", detail: "Charge the UFO button for the last shots of a city or wizard." },
+            {
+              name: "Save The Button",
+              detail: "Charge the UFO button at the captive ball. It spots shots in van modes, but not the Final Battle’s last shots.",
+            },
             { name: "Stack Area 51", detail: "Build Area 51 during an Overlord multiball.", img: "assets/foo-strat-area51.jpg" },
             {
-              name: "Extra Balls",
-              detail: "Two cities, 10 and 30 bots, or a radio mystery award light it at the Bot Award.",
-              img: "assets/foo-extraball.jpg",
-              vid: "assets/foo-extraball.mp4",
+              name: "Secret Skill Shot",
+              detail: "Soft-plunge into the left outlane for 5M and a lit Overdrive save.",
+              img: "assets/foo-skillshot.jpg",
+              vid: "assets/foo-skillshot.mp4",
             },
           ],
         },
         {
           pageTitle: "Now Playing",
           eyebrow: "The Lockedown",
-          proTip: "Cities, Overlord and FooBot — then the Final Battle with the Overlord.",
+          proTip: "All eight cities, the three Overlord multiballs and FooBot Multiball light the Final Battle.",
           key: "hold",
           line: "Gas up the van. The tour’s yours.",
         },
@@ -2394,7 +2427,7 @@ window.RFPC_CONTENT = {
           type: "Lingo",
           title: "Drain",
           text: "Losing the ball down an outlane or the center. The end of your turn.",
-          footer: "Losing the ball down an outlane or the center. The end of your turn.",
+          footer: "Happens to the best of us.",
         },
       ],
     },
@@ -2407,7 +2440,7 @@ window.RFPC_CONTENT = {
       game: "jurassic-park",
       title: "Jurassic Park",
       maker: "Stern · 2019",
-      proTip: "Clear a paddock without losing a staff member for a Perfect Paddock.",
+      proTip: "Clear a paddock without missing a Rescue for a Perfect Paddock, which doubles the bounty.",
       pages: [
         {
           pageTitle: "Get To Know The Line-Up",
@@ -2441,7 +2474,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "The Rundown",
           eyebrow: "Stern · 2019",
-          proTip: "Spell CHAOS in order, then hit the target between the bumpers.",
+          proTip: "Spell CHAOS in order, then hit the target between the bumpers for Chaos Multiball.",
           key: "rundown",
           modes: {
             kicker: "On The Playfield",
@@ -2499,12 +2532,16 @@ window.RFPC_CONTENT = {
             chip: "◆ Three mini-wizards",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Clear a paddock without losing a staff member for a Perfect Paddock.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Rescues and DNA combos light the extra ball at the right ramp.",
             rows: [
-              { name: "Perfect Paddock", body: "Rescue every staff member for a bigger bounty." },
-              { name: "Supply Drops", body: "Flashing standups, then the big standup: 2× scoring." },
+              { name: "Rescues", body: "6 total." },
+              { name: "DNA Combos", body: "6 combos." },
+              { name: "T-Rex", body: "Capture it for an instant extra ball." },
+              { name: "Fossil Set 2", body: "Velociraptor, Gallimimus and Spinosaurus." },
+              { name: "Smart Missile", body: "Pick Extra Ball, then hit the target between the bumpers." },
             ],
           },
         },
@@ -2629,7 +2666,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Other Features",
           eyebrow: "Points Are Points",
-          proTip: "Shoot all four ramps before the spinner — each one raises its value.",
+          proTip: "Every ramp shot raises the spinner value. Rip it afterward, because it resets once it pays.",
           key: "other",
           kicker: "Everything Else",
           boxes: [
@@ -2712,16 +2749,13 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Strategy & Tips",
           eyebrow: "Play It Smart",
-          proTip: "Clear a paddock without losing a staff member for a Perfect Paddock.",
+          proTip: "Skill shot ladder: after a full plunge, hit left ramp, right ramp, side ramp, then right orbit. Each one adds 3 seconds of ball save.",
           key: "strategy",
           kicker: "House Advice",
           boxes: [
-            {
-              name: "Extra Balls",
-              detail: "6 rescues or 6 DNA combos (right ramp), the T-Rex capture, a Smart Missile, Fossil Set 2 or a Super Supply Drop.",
-            },
+            { name: "Chaos Gets Harder", detail: "After the first, each Chaos Multiball needs CHAOS spelled twice." },
             { name: "Perfect Paddocks", detail: "Rescue every staff member for a bigger bounty." },
-            { name: "Tranquilize", detail: "Tower awards include the Super Tranquilizer to slow fast dinos." },
+            { name: "Tranquilize", detail: "Side ramp shots light the Super Tranquilizer, which stuns a paddock dino." },
             { name: "Pick Your Path", detail: "Truck hits switch paths — choose the perks you want." },
             { name: "Supply Drop 2×", detail: "Light 2× scoring before a big mode or multiball." },
             { name: "One Shot Each", detail: "Mini-wizards play once — be ready before you start them." },
@@ -2730,7 +2764,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Now Playing",
           eyebrow: "The Lockedown",
-          proTip: "Play all three mini-wizards to unlock Escape Nublar — win them all for When Dinosaurs Ruled the Earth.",
+          proTip: "Play all three mini-wizards for Escape Nublar. Complete all four for When Dinosaurs Ruled the Earth.",
           key: "hold",
           line: "Life finds a way. Go survive the island.",
         },
@@ -2740,7 +2774,7 @@ window.RFPC_CONTENT = {
           type: "Overheard",
           title: "",
           text: "“One more ball. I mean it this time. This is the last one.”",
-          footer: "You’re not mad at the machine. You’re mad at yourself.",
+          footer: "Narrator: it was not the last one.",
         },
       ],
     },
@@ -2772,7 +2806,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Game Overview",
           eyebrow: "TL;DR: The Quick Read",
-          proTip: "Spawn enemies before a job — lit shots multiply by the blue circles in front.",
+          proTip: "Defeat 10 enemies in single-ball play to light an Adversary Battle at the left eject.",
           key: "gameoverview",
           intro: "Following the death of his beloved pet dog Daisy at the hands of a Russian crime family, John Wick comes out of retirement from his old life as a cold-blooded assassin with the sole goal of taking revenge on those who wronged him. Worse comes to worse when former associates and fellow assassins aim to take John down. With the help of Winston, owner of the New York Continental, and other allies, John must defeat the members of the High Table. John Wick is the first pinball machine designed by former mechanical engineer Elliot Eismin and takes influence from all four mainline films in the series.",
           bullets: [
@@ -2846,12 +2880,16 @@ window.RFPC_CONTENT = {
             chip: "◆ Jobs · Battles · Multiballs",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Spawn enemies before you start a job — lit shots multiply by the circles in front of them.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "Lit extra balls are collected at the left eject.",
             rows: [
-              { name: "Spawn First", body: "Load enemies before a job — every circle multiplies the shot." },
-              { name: "Grab The Perks", body: "Night Watch and Security Detail perks make every multiball last longer." },
+              { name: "Ten Enemies", body: "In single-ball or multiball." },
+              { name: "Three Jobs", body: "Start three." },
+              { name: "Be Seeing You", body: "Your first one, awarded instantly." },
+              { name: "Gold Coins", body: "Collect 10." },
+              { name: "Red Circle Reckoning", body: "Finish it, awarded instantly." },
             ],
           },
         },
@@ -3100,7 +3138,7 @@ window.RFPC_CONTENT = {
             { name: "Beat The Clock", detail: "Jobs run 60s, +3s a shot. Crate targets, then the right VUK, add 30s once per job." },
             { name: "Use Your Allies", detail: "Katia moves enemies onto lit shots — perfect before a big job." },
             { name: "Save Lights Out", detail: "It carries across balls — fire it during a job or multiball." },
-            { name: "Extra Balls", detail: "Ten enemies, three jobs, your first Be Seeing You, ten gold coins, or Red Circle Reckoning." },
+            { name: "Marker Save", detail: "5 hits on the left standups light an outlane ball save. Press the flippers to move it." },
           ],
         },
         {
@@ -3115,8 +3153,8 @@ window.RFPC_CONTENT = {
         {
           type: "House Tip",
           title: "Nudge, Don’t Tilt",
-          text: "Bump the machine to nudge the ball off a drain. Three shoves in a row and TILT kills your ball.",
-          footer: "Bump the machine to nudge the ball off a drain. Three shoves in a row and TILT kills your ball.",
+          text: "Bump the machine to steer the ball off a drain. Overdo it and TILT kills your ball and your bonus.",
+          footer: "Finesse, not force.",
         },
       ],
     },
@@ -3222,19 +3260,22 @@ window.RFPC_CONTENT = {
             chip: "◆ Collect all 6 instruments",
           },
           tableTips: {
-            kicker: "House Advice",
-            title: "Table Tips",
-            proTip: "Start a mode, then a multiball — the mode clock freezes while you finish it.",
+            kicker: "Earn Another Ball",
+            title: "Extra Balls",
+            layout: "bullets",
+            proTip: "The monster extra ball comes back after every Monster Bash.",
             rows: [
-              { name: "Timers Stop", body: "Mode timers freeze during any multiball — but no new modes light or start until it ends." },
-              { name: "Complete, Don’t Just Start", body: "Only a finished mode earns the instrument." },
+              { name: "Monsters", body: "Collect enough monsters (usually 3)." },
+              { name: "Mosh Pit", body: "12 shots." },
+              { name: "Scoop", body: "A random award." },
+              { name: "Collect It", body: "The scoop." },
             ],
           },
         },
         {
           pageTitle: "The Monsters",
           eyebrow: "Win The Instruments",
-          proTip: "Completing a mode earns its instrument; just starting all six lights Monster Bash.",
+          proTip: "Hit the two red Drac and Attack standups to spell D-R-A-C-U-L-A and light Drac Attack. D-R-A starts spotted.",
           key: "monsters",
           kicker: "One Mode Each",
           boxes: [
@@ -3351,8 +3392,11 @@ window.RFPC_CONTENT = {
           boxes: [
             { name: "Timers Stop", detail: "Start a mode, then a multiball — the mode clock freezes while you finish it." },
             { name: "Complete, Don’t Just Start", detail: "Only a finished mode earns the instrument for Monsters of Rock." },
-            { name: "Start Order", detail: "Creature Feature, then Mummy Mayhem, then Ball & Chain, then Frankenstein." },
-            { name: "Phantom Flip", detail: "Hit the three targets so the game flips a shot you’d miss." },
+            { name: "Rock Before You Bash", detail: "Start Monsters of Rock before you’ve started Monster Bash for a 50M bonus." },
+            {
+              name: "Phantom Flip",
+              detail: "7 hits on the three Phantom Flip targets earn 2 Phantom Flips at the inlanes, and the game takes the shot for you.",
+            },
             { name: "Bank The Bombs", detail: "Monster Bombs spot shots toward their monster." },
             { name: "Frank Last", detail: "Start Frankenstein with at least two other modes running — his multiball freezes their timers." },
           ],
@@ -3368,9 +3412,9 @@ window.RFPC_CONTENT = {
       breathers: [
         {
           type: "Lingo",
-          title: "Cradle",
-          text: "Holding the ball still against a raised flipper to reset and aim.",
-          footer: "Holding the ball still against a raised flipper to reset and aim.",
+          title: "Slap Save",
+          text: "A two-flipper panic swat at a draining ball. Sometimes it even works.",
+          footer: "Two flippers, zero plan.",
         },
       ],
     },
@@ -3411,31 +3455,25 @@ window.RFPC_CONTENT = {
     {
       "type": "Lingo",
       "title": "Wizard Mode",
-      "text": "The hidden end-game mode you unlock after finishing everything.",
-      "footer": "The hidden end-game mode you unlock after finishing everything."
+      "text": "The end-game mode you unlock after finishing all other tasks in the game.",
+      "footer": "The end-game mode you unlock after finishing all other tasks in the game."
     },
     {
       "type": "Lingo",
       "title": "Nudge / Tilt",
-      "text": "Bumping the machine to steer the ball — vs. over-bumping and getting punished.",
-      "footer": "Bumping the machine to steer the ball — vs. over-bumping and getting punished."
+      "text": "Bumping the machine to steer the ball — vs. over-bumping and getting punished by a tilt.",
+      "footer": "Bumping the machine to steer the ball — vs. over-bumping and getting punished by a tilt."
     },
     {
       "type": "Lingo",
-      "title": "Slap Save",
-      "text": "A two-flipper panic swat at a draining ball. Sometimes it even works.",
-      "footer": "A two-flipper panic swat at a draining ball. Sometimes it even works."
+      "title": "Cradle",
+      "text": "Holding the ball still against a raised flipper to reset and aim.",
+      "footer": "Breathe. Aim. Then flip."
     },
     {
       "type": "Overheard",
       "title": "",
       "text": "“I had it. I totally had it. Did you see that?”",
-      "footer": "You’re not mad at the machine. You’re mad at yourself."
-    },
-    {
-      "type": "Overheard",
-      "title": "",
-      "text": "The right ramp on Monster Bash feeds the ball straight down the middle. That’s bullshit.",
       "footer": "You’re not mad at the machine. You’re mad at yourself."
     }
   ],
