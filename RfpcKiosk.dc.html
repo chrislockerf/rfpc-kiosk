@@ -220,8 +220,18 @@ class Component extends DCLogic {
     const overviewMs = 6500;
     const boxHoldMs = Math.round((this.props.spotlightBoxSec ?? 8) * 1000);
     const spotExpandMs = 720, spotGapMs = 1400, spotIntroMs = 2600;
-    const spotCycleMs = spotIntroMs + 6 * (2 * spotExpandMs + boxHoldMs + spotGapMs) + 900;
-    const spotHold = (n) => spotIntroMs + Math.max(1, n) * (2 * spotExpandMs + boxHoldMs + spotGapMs) + 900;
+    // Reading time: each expanded box stays open long enough to read it
+    // (8s minimum, ~45ms per character, 22s cap). The same numbers drive the
+    // scene length below and each KioskShow section's own holdMs.
+    const readMs = (t) => Math.min(22000, Math.max(boxHoldMs, 2500 + 45 * String(t || "").length));
+    const rowsTxt = (rows) => (rows || []).map((r) => [r.label, r.desc, r.name, r.body].filter(Boolean).join(" ")).join(" ");
+    const rundownTexts = (page) => {
+      const md = page.modes || {}, km = page.keyMultiballs || {}, wz = page.wizard || {}, sk = page.skills || {}, bt = page.button || {}, tt = page.tableTips || {};
+      return [rowsTxt(md.rows), (km.lead || "") + " " + rowsTxt(km.rows), (wz.name || "") + " " + (wz.body || ""), (sk.lead || "") + " " + rowsTxt(sk.rows), (bt.lead || "") + " " + rowsTxt(bt.rows), (tt.proTip || "") + " " + rowsTxt(tt.rows)];
+    };
+    const boxText = (b) => [b.detail, b.objective, b.jackpots, b.tip].filter(Boolean).join(" ");
+    const spotHoldFor = (texts) => spotIntroMs + (texts.length ? texts : [""]).reduce((a, t) => a + 2 * spotExpandMs + readMs(t) + spotGapMs, 0) + 900;
+    const overviewHold = (page) => Math.min(30000, Math.max(holdMs, 3000 + 40 * ((page.intro || "") + (page.bullets || []).join(" ")).length));
 
     // Every spotlight page should open its FIRST box (top-left) and proceed in
     // reading order — left to right, then the next row. KioskShow otherwise
@@ -489,6 +499,7 @@ class Component extends DCLogic {
       const KioskShow = DS.KioskShow;
       if (!KioskShow) return h("div", { style: root });
       const md = page.modes || {}, km = page.keyMultiballs || {}, wz = page.wizard || {}, sk = page.skills || {}, bt = page.button || {}, tt = page.tableTips || {};
+      const rt = rundownTexts(page);
       const sections = [
         { index: 1, kicker: md.kicker, title: md.title, teaser: leadTeaser(md), detail: detailRows(null, md.rows, (md.rows || []).length >= 5 ? 2 : 1, md.footer, md.layout, md.img, md.vid) },
         { index: 2, kicker: km.kicker, title: km.title, teaser: leadTeaser(km), detail: detailRows(km.lead, km.rows, 1, km.footer, km.layout, km.img, km.vid) },
@@ -496,7 +507,7 @@ class Component extends DCLogic {
         { index: 4, kicker: sk.kicker, title: sk.title, teaser: leadTeaser(sk), detail: detailRows(sk.lead, sk.rows, 1, sk.footer, sk.layout, sk.img, sk.vid) },
         { index: 5, kicker: bt.kicker, title: bt.title, teaser: leadTeaser(bt), detail: detailRows(bt.lead, bt.rows, 1, bt.footer, bt.layout, bt.img, bt.vid) },
         { index: 6, kicker: tt.kicker, title: tt.title, teaser: leadTeaser(tt, tt.proTip), detail: tipsDetail(tt) },
-      ];
+      ].map((sec, i) => Object.assign(sec, { holdMs: readMs(rt[i]) }));
       return h("div", { style: Object.assign({}, root, { paddingTop: "8px", paddingBottom: "8px" }) },
         h(KioskShow, { sections: sections, columns: 3, storageKey: seedFresh("rfpc-spot-" + m.game), introMs: spotIntroMs, holdMs: boxHoldMs, gapMs: spotGapMs, expandMs: spotExpandMs, paused: this.state.paused }));
     };
@@ -528,7 +539,12 @@ class Component extends DCLogic {
     const bodyNode = (body, maxW) => {
       const parts = (typeof body === "string" && body.indexOf("\u2022") >= 0) ? body.split("\u2022").map((t) => t.trim()).filter(Boolean) : null;
       if (!parts) return h("p", { key: "b", style: { margin: 0, fontSize: "var(--t-lead)", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: maxW } }, body);
-      return h("div", { key: "b", style: { display: "flex", flexDirection: "column", gap: "var(--sp-3)", maxWidth: "64ch" } }, parts.map((t, i) => {
+      // long bullet lists with no picture beside them read in two columns (down, then across)
+      const two = maxW === "54ch" && parts.length >= 4;
+      const box = two
+        ? { display: "grid", gridAutoFlow: "column", gridTemplateRows: "repeat(" + Math.ceil(parts.length / 2) + ", auto)", gridTemplateColumns: "1fr 1fr", columnGap: "var(--sp-8)", rowGap: "var(--sp-4)", alignContent: "start", width: "100%" }
+        : { display: "flex", flexDirection: "column", gap: "var(--sp-3)", maxWidth: "64ch" };
+      return h("div", { key: "b", style: box }, parts.map((t, i) => {
         const c = t.indexOf(":"); const hasLabel = c > 0 && c <= 22;
         return h("div", { key: i, style: { display: "flex", gap: 12, alignItems: "baseline", fontSize: "var(--t-body)", lineHeight: "var(--lh-body)", color: "var(--text-body)" } }, [
           h("span", { key: "d", style: { color: "var(--accent-bright)", fontSize: "18px", flex: "none" } }, "\u25C6"),
@@ -583,6 +599,7 @@ class Component extends DCLogic {
         ]),
       ])));
     const stratDetail = (body) => fit(h(React.Fragment, null,
+      (typeof body === "string" && body.indexOf("\u2022") >= 0) ? bodyNode(body, "54ch") :
       h("p", { style: { margin: 0, fontSize: "34px", lineHeight: "var(--lh-body)", color: "var(--text-body)", maxWidth: "54ch" } }, body)));
     const spotlightPage = (m, suffix, sections, cols) => {
       const KioskShow = DS.KioskShow;
@@ -595,14 +612,14 @@ class Component extends DCLogic {
     const multiballsPageRender = (m, page) => () => {
       const mbs = page.boxes || [];
       const lb = page.labels || {};
-      const sections = mbs.map((b, i) => ({ index: i + 1, kicker: page.kicker, title: b.name, teaser: boxTeaser(b.img, b.target, page.imgShape), detail: mbDetail(b, lb) }));
+      const sections = mbs.map((b, i) => ({ index: i + 1, kicker: page.kicker, title: b.name, teaser: boxTeaser(b.img, b.target, page.imgShape), detail: mbDetail(b, lb), holdMs: readMs(boxText(b)) }));
       return spotlightPage(m, "mb", sections, mbs.length <= 2 ? 2 : 3);
     };
 
     // ---------- MACHINE: Strategy & Tips ----------
     const strategyPageRender = (m, page) => () => {
       const st = page.boxes || [];
-      const sections = st.map((b, i) => ({ index: i + 1, kicker: page.kicker, title: b.name, teaser: b.img ? boxTeaser(b.img, null, page.imgShape) : undefined, detail: b.img ? boxDetail(null, b.detail || "", b.img, page.imgShape, null, b.vid) : stratDetail(b.detail || "") }));
+      const sections = st.map((b, i) => ({ index: i + 1, kicker: page.kicker, title: b.name, teaser: b.img ? boxTeaser(b.img, null, page.imgShape) : undefined, detail: b.img ? boxDetail(null, b.detail || "", b.img, page.imgShape, null, b.vid) : stratDetail(b.detail || ""), holdMs: readMs(boxText(b)) }));
       return spotlightPage(m, "strat", sections, 3);
     };
 
@@ -650,7 +667,7 @@ class Component extends DCLogic {
       const cols = boxes.length >= 5 ? 3 : 2;
       const sections = boxes.map((b, i) => {
         const chipStyle = sec.chipByFilm ? filmChipStyle(b.target) : (sec.chipByCity ? cityChipStyle(b.name) : null);
-        return { index: i + 1, kicker: kicker, title: b.name, teaser: boxTeaser(b.img, b.target, sec.imgShape, chipStyle), detail: boxDetail(b.target, b.detail || "", b.img, sec.imgShape, chipStyle, b.vid) };
+        return { index: i + 1, kicker: kicker, title: b.name, teaser: boxTeaser(b.img, b.target, sec.imgShape, chipStyle), detail: boxDetail(b.target, b.detail || "", b.img, sec.imgShape, chipStyle, b.vid), holdMs: readMs(boxText(b)) };
       });
       return spotlightPage(m, sec.key || "section", sections, cols);
     };
@@ -703,12 +720,12 @@ class Component extends DCLogic {
       const pageTitle = page.pageTitle || key;
       const head = Object.assign({}, base, { id: m.game + "-" + key, eyebrow: page.eyebrow || m.maker, title: badgeTitle(m), meta: [pageTitle], proTip: tip, navSub: pageTitle });
       if (key === "intro") return Object.assign(head, { holdMs: holdMs, render: introRender(m, page), navKind: "Intro" });
-      if (key === "gameoverview" || (page.bullets && !page.boxes)) return Object.assign(head, { holdMs: holdMs, render: overviewPageRender(m, page), navKind: "Overview" });
-      if (key === "rundown") return Object.assign(head, { holdMs: spotCycleMs, render: spotlightRender(m, page), navKind: "Rundown" });
-      if (key === "multiball") return Object.assign(head, { holdMs: spotHold((page.boxes || []).length || 1), render: multiballsPageRender(m, page), navKind: "Multiball" });
-      if (key === "strategy") return Object.assign(head, { holdMs: spotHold((page.boxes || []).length || 1), render: strategyPageRender(m, page), navKind: "Strategy" });
+      if (key === "gameoverview" || (page.bullets && !page.boxes)) return Object.assign(head, { holdMs: overviewHold(page), render: overviewPageRender(m, page), navKind: "Overview" });
+      if (key === "rundown") return Object.assign(head, { holdMs: spotHoldFor(rundownTexts(page)), render: spotlightRender(m, page), navKind: "Rundown" });
+      if (key === "multiball") return Object.assign(head, { holdMs: spotHoldFor((page.boxes || []).map(boxText)), render: multiballsPageRender(m, page), navKind: "Multiball" });
+      if (key === "strategy") return Object.assign(head, { holdMs: spotHoldFor((page.boxes || []).map(boxText)), render: strategyPageRender(m, page), navKind: "Strategy" });
       if (key === "hold") return Object.assign(head, { holdMs: holdMs, render: holdRender(m, page), navKind: "Hold" });
-      return Object.assign(head, { holdMs: spotHold((page.boxes || []).length || 1), render: sectionPageRender(m, page), navKind: "Section" });
+      return Object.assign(head, { holdMs: spotHoldFor((page.boxes || []).map(boxText)), render: sectionPageRender(m, page), navKind: "Section" });
     };
 
     WELCOME.forEach((page, i) => {

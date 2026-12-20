@@ -201,7 +201,7 @@ function KioskShow({
           window.localStorage.setItem(storageKey, String(i));
         });
         at(acc + 40, () => setExpanded(true));
-        acc += expandMs + holdMs;
+        acc += expandMs + (sections[i] && sections[i].holdMs || holdMs);
         at(acc, () => setExpanded(false));
         acc += expandMs;
         at(acc, () => setActive(-1));
