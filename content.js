@@ -59,24 +59,25 @@ window.RFPC_CONTENT = {
         "title": "Welcome To The Lockedown",
         "taglines": [
           "Eight machines. One basement. Zero mercy.",
-          "Your outlanes called. They miss you.",
+          "The outlanes called. They miss you.",
           "Leave your ego at the door. The machines will take it anyway.",
           "Free play. No excuses."
         ]
       },
       {
-        "pageTitle": "House Rules",
+        "pageTitle": "House Rules and Tips",
         "eyebrow": "Read Before You Flip",
         "proTip": "Questions or stuck balls  — find Chris.",
         "key": "rules",
-        "intro": "Play hard, play nice. Six rules keep the basement running.",
+        "intro": "Play hard, play nice. A few rules and tips that keep the basement running:",
         "bullets": [
-          "Drinks never touch the glass. Ever.",
-          "Nudge, don't shove. Tilts are your problem.",
-          "Stuck ball? Grab Chris — don't lift the glass or open the coin door.",
+          "Lets not spill a drink on a machine, that would be bad.",
+          "The tilt bobs are gone so nudge away - if you tilt a machine, congratulations!",
+          "Stuck ball? Grab Chris - don’t try to pull the glass yourself.",
           "One game at a time. Let others rotate in.",
-          "Kids welcome, with a grown-up close by.",
-          "Trash talk encouraged. Sore losing is not."
+          "Several games have co-op modes - try to beat the machine as a team.",
+          "Trash talk is encouraged.",
+          "Have fun!!"
         ]
       },
       {
@@ -88,27 +89,27 @@ window.RFPC_CONTENT = {
           {
             "game": "star-wars",
             "name": "Star Wars",
-            "line": "Eight heroes battle the Empire. Pick a mission and go."
+            "line": "Eight heroes battle the Empire across the original Trilogy movie scenes.  Use the Force to save your ball."
           },
           {
             "game": "godzilla",
             "name": "Godzilla",
-            "line": "Smash cities, fight monsters, save the world from the Xiliens."
+            "line": "You are Godzilla.  Smash cities, fight monsters, save the world from the Xiliens."
           },
           {
             "game": "james-bond",
             "name": "James Bond 007",
-            "line": "Play through six iconic Sean Connery 007 films."
+            "line": "Play through six iconic Sean Connery 007 films.  Battle the villains, their henchmen and use Q’s toys."
           },
           {
             "game": "deadpool",
             "name": "Deadpool",
-            "line": "Ninjas, villains and chimichangas. Fourth wall optional."
+            "line": "Ninjas, villains and chimichangas. Lots of snark and a great custom soundtrack."
           },
           {
             "game": "foo-fighters",
             "name": "Foo Fighters",
-            "line": "Defend cities from the Overlord, save the world.  Jam to some tunes along the way."
+            "line": "Jump in the Foo’s original tour van to defend cities from the Overlord and save the world.  Jam to some tunes along the way."
           },
           {
             "game": "jurassic-park",
@@ -118,17 +119,17 @@ window.RFPC_CONTENT = {
           {
             "game": "john-wick",
             "name": "John Wick",
-            "line": "Play through the enemies of all 4 films.  Every shot has consequences. Pick your contract."
+            "line": "Play through the enemies of all 4 John Wick films.  Complete jobs to earn game-long power ups."
           },
           {
             "game": "monster-bash",
             "name": "Monster Bash",
-            "line": "Get the band together to rock Transylvania. The monsters do the rest."
+            "line": "Get the band together to rock Transylvania."
           },
           {
             "game": "darts",
             "name": "Spyder Darts",
-            "line": "Pick your game carefully. Loser buys the next round."
+            "line": "Pick your favorite game. Loser buys the next round."
           }
         ]
       },
@@ -150,9 +151,9 @@ window.RFPC_CONTENT = {
       {
         "pageTitle": "Pinball Lingo",
         "eyebrow": "Speak The Language",
-        "proTip": "Say SDTM out loud and you’ve officially lost a ball to it.",
+        "proTip": "It’s ok to yell at the machines.",
         "key": "lingo",
-        "intro": "Eight words you’ll hear around the basement tonight.",
+        "intro": "Words you’ll hear around the basement tonight.",
         "rows": [
           {
             "term": "Drain",
@@ -164,27 +165,31 @@ window.RFPC_CONTENT = {
           },
           {
             "term": "Outlane",
-            "def": "The far-left and far-right lanes by the flippers. Ball goes in, ball goes away."
+            "def": "The far-left and far-right lanes by the flippers. Ball goes in, ball goes away.  Sad."
           },
           {
             "term": "Cradle",
             "def": "Trapping the ball on a raised flipper to stop, breathe and aim."
           },
           {
-            "term": "Multiball",
-            "def": "Two or more balls in play at once. Chaos, and a lot of points, especially if you know how to score on the mode."
+            "term": "Dead Flip",
+            "def": "Settling the ball by doing nothing.  Sometimes the best flip is no flip at all."
           },
           {
-            "term": "Jackpot",
+            "term": "Multiball",
+            "def": "Two or more balls in play at once. Chaos, and a lot of points, especially if you know how to stack modes on each game."
+          },
+          {
+            "term": "Super Jackpot",
             "def": "The big-value shot lit during a multiball or mode. Go get it."
+          },
+          {
+            "term": "Wizard Modes",
+            "def": "Special modes you earn by winning battles in each game."
           },
           {
             "term": "Tilt",
             "def": "Shove the machine too hard and it kills your ball — and your bonus.  The tilt bobs are not in these machines, so a tilt is quite the accomplishment!"
-          },
-          {
-            "term": "Wizard Mode",
-            "def": "The end-game mode you earn by finishing everything else."
           }
         ]
       }
@@ -209,7 +214,7 @@ window.RFPC_CONTENT = {
         {
           pageTitle: "Get To Know The Line-Up",
           eyebrow: "Stern · 2025",
-          proTip: "Designer John Borg’s first-ever pinball machine was a Star Wars game, back in 1992. This is his return.",
+          proTip: "Designer John Borg’s first-ever pinball machine was a Star Wars game, back in 1992 for Data East. This is his return.",
           key: "intro",
           credits: [
             { role: "Game Design", names: "John Borg" },
@@ -217,37 +222,41 @@ window.RFPC_CONTENT = {
             { role: "Engineering / Mechanics", names: "John Rotharmel, Robert Blakeman" },
             { role: "Sound", names: "Jerry Thompson, Bob Baffy" },
             { role: "Release", names: "Stern · 2025 · Premium" },
+            {
+              role: "Unique Feature",
+              names: "This is first game released using Stern’s Spike 3 platform, featuring a larger screen and more powerful processing power.",
+            },
           ],
         },
         {
           pageTitle: "Game Overview",
           eyebrow: "TL;DR: The Quick Read",
-          proTip: "Play a character’s mission before a multiball and that character’s jackpots pay 2 to 4 times as much during it.",
+          proTip: "Play a character’s Rebel mission before a multiball and that character’s jackpots pay 2 to 4 times as much during it.",
           key: "gameoverview",
           intro: "Star Wars: Fall of the Empire (Stern, 2025) retells the original movie trilogy. You play as Luke and his band of rebels, working your way through missions to bring down the Empire.",
           bullets: [
-            "Hit the five FORCE targets to light missions for eight heroes, like Luke, Han, Leia and Yoda.",
-            "Every mission you play makes that hero’s jackpots worth more in multiball (two or more balls at once).",
+            "Hit the five FORCE targets to light Rebel missions for eight heroes, like Luke, Han, Leia and Yoda.  Each hero has 4 Rebel missions to play.",
+            "Every mission you play makes that hero’s jackpots worth more in multiball modes.",
             "Shoot the center ramp when the Falcon’s engines glow to start Millennium Falcon adventures.",
-            "Knock down the little drop target and shoot into the Sarlacc Pit to start a Jabba the Hutt event.",
-            "Roll through the lanes beside the flippers to light Darth Vader scenes at the left scoop (a hole that grabs the ball).",
-            "Spin the spinners to spell J-E-D-I and earn a magnet that can save a draining ball.",
+            "Knock down the little drop target and shoot into the Sarlacc Pit to start a Jabba the Hutt event.  Hitting the Sarlacc Pit during multi-ball will turn the Action Button Green with can add a ball to the active multiball.",
+            "Roll through the lanes beside the flippers to light Darth Vader scenes at the left scoop.",
+            "Spin the spinners to spell J-E-D-I and activate the Force, turning the Action Button Yellow.  Press the button during a drain to save your ball.  Super cool.",
           ],
         },
         {
           pageTitle: "The Rundown",
           eyebrow: "Stern · 2025",
-          proTip: "Start a mission, Falcon adventure or Jabba event before a multiball and it keeps running during it.",
+          proTip: "Start a mission, Falcon adventure or Jabba event and then stack multiball.",
           key: "rundown",
           modes: {
             kicker: "On The Playfield",
             title: "Modes & Battles",
-            lead: "Star Wars has four kinds of modes (timed or goal-based challenges). One of each kind can run at the same time.",
+            lead: "Star Wars has four kinds of modes (timed or goal-based challenges). One of each kind can be stacked to run at the same time.",
             rows: [
               {
                 label: "Rebel Missions",
                 target: "FORCE Targets",
-                desc: "Hit the FORCE targets to light the eight hero shots, then shoot a lit one to start that hero’s mission.",
+                desc: "Hit the FORCE targets to light the eight hero shots, then shoot a lit one to start one of that hero’s missions.  Each hero has 4 missions.",
               },
               {
                 label: "Falcon Features",
@@ -262,7 +271,7 @@ window.RFPC_CONTENT = {
               {
                 label: "Vader Modes",
                 target: "Left Scoop",
-                desc: "The lanes beside the flippers light a Vader scene at the left scoop. These can’t run with other modes.",
+                desc: "The lanes beside the flippers light a Vader scene at the left scoop. These modes can’t be stacked with other modes.",
               },
               {
                 label: "Rebel Combos",
@@ -272,7 +281,7 @@ window.RFPC_CONTENT = {
               {
                 label: "Hyperspace Loops",
                 target: "Right Ramp",
-                desc: "Shooting the right ramp collects TIE fighters. Enough of them start Hyperspace Loops on the center ramp.",
+                desc: "Shooting the right ramp collects TIE fighters. Enough of them start Hyperspace Loops on the center ramp.  Pound the center ramp, just like on the 1992 Data East machine.",
               },
             ],
           },
@@ -285,14 +294,22 @@ window.RFPC_CONTENT = {
               {
                 label: "Battle of Hoth",
                 target: "Luke VUK",
-                desc: "Hit the Droids target in front of the AT-AT to light locks, then shoot the Luke hole three times.",
+                desc: "Hit the Droids target in front of the AT-AT to light locks, then shoot the Luke ball lock three times.",
               },
-              { label: "Death Star", target: "Death Star Ramp", desc: "Shoot the Death Star ramp to open the lock, then lock three balls there." },
-              { label: "Death Star II", target: "Death Star Ramp", desc: "Beat the first Death Star and the next locks go toward the second one." },
+              {
+                label: "Death Star",
+                target: "Death Star Ramp",
+                desc: "Shoot the Death Star ramp to open the lock, then lock three balls to start the first Death Star battle (Star Wars Episode 4).",
+              },
+              {
+                label: "Death Star II",
+                target: "Death Star Ramp",
+                desc: "Beat the first Death Star and the next locks go toward the battling the second one (Return of the Jedi).",
+              },
               {
                 label: "Lightspeed",
                 target: "Center Ramp",
-                desc: "The first Falcon adventure. Hit lit shots to build its value, then make the center ramp before time runs out.",
+                desc: "The first Falcon adventure. Hit lit shots to build the super jackpot value, then shoot the center ramp before time runs out to score it.",
               },
             ],
           },
@@ -300,18 +317,22 @@ window.RFPC_CONTENT = {
             kicker: "At The Plunge:",
             title: "Skill Shots",
             layout: "columns3",
-            lead: "Launch the ball and hit any flashing shot for a skill shot bonus. Hit it fast (within 3 switches) for double.",
+            lead: "Launch the ball and hit any flashing yellow shot before six switch hits for a skill shot bonus. Hit it fast (before 3 switch hits) for double the bonus.  Any target on the playfield except the slings is considered a switch hit.",
             rows: [
               { label: "Right Orbit", target: "Relight", desc: "Relights every skill shot so you can try again." },
-              { label: "Either Bumper", target: "Ion Cannons", desc: "Counts toward the next shot multiplier." },
-              { label: "Left Orbit", target: "JEDI", desc: "Adds two letters to J-E-D-I." },
-              { label: "Luke VUK", target: "FORCE", desc: "Adds three FORCE letters toward a mission." },
+              { label: "Either Bumper", target: "Ion Cannons", desc: "Counts 3 shots toward the next Ion Cannon shot multiplier." },
+              { label: "Left Orbit", target: "JEDI", desc: "Adds two letters to J-E-D-I.  Advancing earning the Force save button." },
+              { label: "Luke VUK", target: "FORCE", desc: "Adds three FORCE letters towards starting Rebel missions." },
               { label: "Droids Target", target: "Hoth Lock", desc: "Counts as one lock toward Battle of Hoth." },
               { label: "Death Star", target: "Death Star Lock", desc: "Counts as one lock toward Death Star Multiball." },
-              { label: "Center Ramp", target: "Falcon", desc: "Moves you two steps closer to the next Falcon adventure." },
+              { label: "Center Ramp", target: "Falcon", desc: "Moves you two shots closer to the next Falcon adventure." },
               { label: "Sarlacc Pit / Drop", target: "Jabba", desc: "Moves you two steps closer to the next Jabba event." },
-              { label: "Right Ramp", target: "TIE Fighters", desc: "Adds three TIE fighters." },
-              { label: "Stormtrooper", target: "Hurry-Up", desc: "Starts the Stormtrooper hurry-up (a bonus that counts down until you hit it)." },
+              { label: "Right Ramp", target: "TIE Fighters", desc: "Adds three TIE fighters shots towards starting Hyperspace Loops." },
+              {
+                label: "Stormtrooper",
+                target: "Hurry-Up",
+                desc: "Starts the Stormtrooper hurry-up - a bonus that counts down until you hit the Stormtrooper stand up to earn it.",
+              },
             ],
           },
           button: {
@@ -321,8 +342,8 @@ window.RFPC_CONTENT = {
             rows: [
               {
                 label: "JEDI Ball Save",
-                target: "Outlanes",
-                desc: "Spell J-E-D-I with the spinners. When the ball rolls into an outlane (the lanes on the far sides), press the yellow button and a magnet throws it back.",
+                target: "Outlanes or SDTM",
+                desc: "Spell J-E-D-I with the spinners. When the ball rolls into an outlane (the lanes on the far sides), press the yellow button and a magnet throws it back into play.",
               },
               {
                 label: "Lock In Jabba",
@@ -332,7 +353,7 @@ window.RFPC_CONTENT = {
               {
                 label: "Add-A-Ball",
                 target: "Sarlacc Pit",
-                desc: "In multiball, ten spins in the Sarlacc Pit turn the button green. Press it to add another ball.",
+                desc: "In multiball, ten spins in the Sarlacc Pit turn the button green. Press it to add another ball.  The spin requirement increases by 10 each time you use the add-a-ball.",
               },
             ],
           },
@@ -344,8 +365,8 @@ window.RFPC_CONTENT = {
             body: "The final mode. First come five big bonus rounds called mini-wizards, each earned by finishing a group of goals: Not a Jedi Yet, Ewok Encounter, Sarlacc Escape, Never Tell Me The Odds and Dark Side Multiball.",
             chip: "",
             rows: [
-              { label: "Not a Jedi Yet", target: "Play missions for 4 characters" },
-              { label: "Ewok Encounter", target: "Play missions for all 8 characters" },
+              { label: "Not a Jedi Yet", target: "Play Rebel missions for 4 characters" },
+              { label: "Ewok Encounter", target: "Play Rebel missions for all 8 characters" },
               { label: "Sarlacc Escape", target: "Play all 3 Jabba Events" },
               { label: "Never Tell Me The Odds", target: "Play 3 Falcon Features" },
               { label: "Dark Side Multiball", target: "10 Dark Side shots" },
@@ -357,45 +378,79 @@ window.RFPC_CONTENT = {
             kicker: "Earn Another Ball",
             title: "Extra Balls",
             layout: "bullets",
-            proTip: "You can earn up to 5 extra balls a game. After that, each one you earn pays 25 million points instead.",
+            proTip: "You can earn as many extra balls as you can light. There’s no limit per game on this machine.",
             rows: [
-              { name: "Missions", body: "Finish 2 hero missions, then 6." },
+              { name: "Missions", body: "Finish 2 Rebel missions, then 6 for another extra ball." },
               { name: "Jabba", body: "Finish your first Jabba event." },
               { name: "Dark Side", body: "Hit 5 Dark Side shots (the purple shot after a Vader scene)." },
               { name: "TIE Fighters", body: "Collect 10, 30 and 60 at the right ramp." },
-              { name: "Collect It", body: "Shoot the Luke hole or the right ramp, whichever is lit." },
+              { name: "Collect It", body: "Shoot the Luke VUK or the right ramp, whichever is lit." },
             ],
           },
         },
         {
+          pageTitle: "How Rebel Missions Work",
+          eyebrow: "Play It · Win It · Win The Bonus",
+          proTip: "Just starting a hero’s mission doubles that hero’s jackpots in most multiballs, for the rest of the game.",
+          key: "howRebelMissionsWork",
+          kicker: "Mission Basics",
+          boxes: [
+            {
+              name: "Start A Mission",
+              target: "FORCE Targets",
+              detail: "• Light it: Hit the five FORCE targets to light the hero shots. • Start it: Shoot a lit hero. • Win it: Hit four blue shots, then the Luke VUK. Most missions give you 60 seconds.",
+            },
+            {
+              name: "Four Per Hero",
+              target: "Green · Yellow · Orange · Bonus",
+              detail: "• What gets harder: You always need four blue shots, but each color lights fewer at a time and pays more. • Green (easiest): Starts with four lit. • Yellow (harder): Two lit at a time. • Orange (hardest): Only one lit at a time. • Switch: The Stormtrooper target and pop bumpers change the color. • Bonus: The fourth mission, which you have to earn by winning any of the first three missions.",
+            },
+            {
+              name: "Play A Mission",
+              target: "2× Jackpots",
+              detail: "• Reward: That hero’s jackpots pay double in most multiballs, win or lose. • Progress: Play four heroes for Not a Jedi Yet and all eight for Ewok Encounter.",
+            },
+            {
+              name: "Win A Mission",
+              target: "3× Jackpots",
+              detail: "• Reward: That hero’s jackpots pay triple. • Unlocks: That hero’s Bonus Mission. Shoot the hero again with nothing else running. • Extra ball: Win 2 missions, then 6. • Play on: That hero’s next regular mission starts at double value.",
+            },
+            {
+              name: "Win The Bonus",
+              target: "4× Jackpots",
+              detail: "• Reward: That hero’s jackpots pay four times as much. • Shortcut: You need one fewer hero for Not a Jedi Yet and Ewok Encounter.",
+            },
+          ],
+        },
+        {
           pageTitle: "Rebel Missions",
           eyebrow: "Spell FORCE To Light Them",
-          proTip: "In a mission, hit four blue-lit shots to win. White-lit shots don’t count toward the win, but they raise the points.",
+          proTip: "In a mission, hit four blue-lit shots to win. White-lit shots don’t count toward the win, but they raise the points.  All missions are completed by a final shot to the Luke VUK.",
           key: "missions",
           kicker: "The Rebels",
           boxes: [
             {
               name: "Yoda",
               target: "Spinners",
-              detail: "• Start it: Hit the FORCE targets, then shoot Yoda’s lit shot. • Special rule: Every spinner spin raises his mission’s shot value. • Win it: Hit four blue shots, then the Luke hole. • Bonus: Win, then shoot Yoda again for The Final Lesson.",
+              detail: "• Start it: Hit the FORCE targets, then shoot Yoda’s lit shot. • Special rule: Every spinner spin raises his mission’s shot value. • Win it: Hit four blue shots, then the Luke VUK. • Missions: Meeting Yoda (green), Jedi Training (yellow), Seeing the Future (orange). • Bonus: Win, then shoot Yoda again for The Final Lesson.",
               img: "assets/sw-yoda-mission.jpg",
             },
             {
               name: "Luke",
               target: "Luke VUK",
-              detail: "• Start it: Light it with the FORCE targets and shoot the Luke hole. • Special rule: The Luke hole and right ramp score double. • Win it: Four blue shots, then the Luke hole. • Bonus: Dark Side Cave, a showdown with Vader.",
+              detail: "• Start it: Light it with the FORCE targets and shoot the Luke VUK. • Special rule: The Luke VUK and right ramp score double. • Win it: Four blue shots, then the Luke VUK. • Missions: Discovering the Force (green), Escaping the Death Star (yellow), Leaving Dagobah (orange). • Bonus: Dark Side Cave, a showdown with Vader.",
               img: "assets/sw-luke.jpg",
             },
             {
               name: "Droids",
               target: "Slings & Bumpers",
-              detail: "• Start it: Light it with FORCE and shoot the Droids target. • Special rule: Bumpers and slingshots move which shot scores double. • Bonus: Find R2-D2. Hit the Droids target to freeze a moving shot, then hit it.",
+              detail: "• Start it: Light it with FORCE and shoot the Droids target. • Special rule: Bumpers and slingshots move which shot scores double. • Missions: Rebel Ship (green), Welcome to Tatooine (yellow), Ewok Deity (orange). • Bonus: Find R2-D2. Hit the Droids target to freeze a moving shot, then hit it.",
               img: "assets/sw-droids.jpg",
             },
             {
               name: "Lando",
               target: "Starts At 2×",
-              detail: "• Start it: Light it with FORCE and shoot Lando’s shot. • Special rule: Every shot starts at double, but too many bumper hits knock it back down. • Bonus: Rescue Luke, a chain of quick ramp combos.",
+              detail: "• Start it: Light it with FORCE and shoot Lando’s shot. • Special rule: Every shot starts at double, but too many bumper hits knock it back down. • Missions: Lando Calrissian (green), The Sellout (yellow), Lando’s Redemption (orange). • Bonus: Rescue Luke, a chain of quick ramp combos.",
               img: "assets/sw-lando.jpg",
             },
           ],
@@ -410,35 +465,35 @@ window.RFPC_CONTENT = {
             {
               name: "Han",
               target: "Hurry-Ups",
-              detail: "• Special rule: Every shot is a hurry-up. It starts high and counts down until you hit it. • Win it: Four blue shots, then the Luke hole. • Bonus: Han & Leia. Alternate left-side and right-side shots, then finish at the center ramp.",
+              detail: "• Special rule: Every shot is a hurry-up. It starts high and counts down until you hit it. • Win it: Four blue shots, then the Luke VUK. • Missions: Han Vs Greedo (green), Where’s Luke (yellow), Frozen in Carbonite (orange). • Bonus: Han & Leia. Alternate left-side and right-side shots, then finish at the center ramp.",
               img: "assets/sw-han.jpg",
             },
             {
               name: "Chewie",
               target: "Sarlacc Spins",
-              detail: "• Special rule: Every Sarlacc Pit spin raises the shot value, and the center ramp scores double. • Bonus: Reunion. Trade shots between the Pit and the center ramp.",
+              detail: "• Special rule: Every Sarlacc Pit spin raises the shot value, and the center ramp scores double. • Missions: Dejarik (green), Find C-3PO (yellow), Fix C-3PO (orange). • Bonus: Reunion. Trade shots between the Pit and the center ramp.",
               img: "assets/sw-chewie.jpg",
             },
             {
               name: "Leia",
               target: "Right Ramp 2×",
-              detail: "• Special rule: The right ramp scores double. • Bonus: Speeder Bikes. Countdown shots that turn into a 2-ball multiball.",
+              detail: "• Special rule: The right ramp scores double. • Missions: Jailbreak (green), Trash Compactor (yellow), Rescuing Han (orange). • Bonus: Speeder Bikes. Countdown shots that turn into a 2-ball multiball.",
               img: "assets/sw-leia.jpg",
             },
             {
               name: "Obi-Wan",
               target: "VUK & Right Orbit",
-              detail: "• Special rule: The Luke hole and right orbit (the loop around the right side) score double when lit blue. • Bonus: Revealing the Truth, a long 28-shot mode with save points along the way.",
+              detail: "• Special rule: The Luke VUK and right orbit (the loop around the right side) score double when lit blue. • Missions: Ben Meets Luke (green), The Message (yellow), Duel with Darth Vader (orange). • Bonus: Revealing the Truth, a long 28-shot mode with save points along the way.",
               img: "assets/sw-obiwan.jpg",
             },
           ],
         },
         {
           pageTitle: "Super Modes",
-          eyebrow: "Two Combos At One Character",
+          eyebrow: "Two Combos To The Same Hero",
           proTip: "Super Modes have no timer and run alongside everything else, even multiball.",
           key: "superModes",
-          intro: "A combo is two shots in a row, fast. Combo into a hero’s flashing yellow name twice to start that hero’s Super Mode, then finish the goal below for at least 10 million points.",
+          intro: "A combo is two shots in a row, fast. Combo into a hero’s flashing yellow name twice on the same ball to start that hero’s Super Mode, then finish the goal below for at least 10 million points.",
           bullets: [
             "Yoda: spin the spinners 100 times.",
             "Luke: hit the FORCE targets 5 times, from left to right.",
@@ -452,7 +507,7 @@ window.RFPC_CONTENT = {
         },
         {
           pageTitle: "Falcon Features",
-          eyebrow: "Center Ramp · Engines Lit",
+          eyebrow: "Shoot the Center Ramp · Engines Lit",
           proTip: "Shoot the right ramp, then the center ramp right away, and the Falcon moves forward two steps instead of one.",
           key: "falcon",
           kicker: "The Millennium Falcon",
@@ -460,7 +515,7 @@ window.RFPC_CONTENT = {
             {
               name: "Lightspeed Escape",
               target: "Center Ramp",
-              detail: "• What: The first Falcon adventure, leading to Lightspeed Multiball. • Build: Hit lit shots to raise the jackpot. • Start it: Make the center ramp before the timer runs out. • Careful: Drain or run out of time and this multiball is gone for the game.",
+              detail: "• What: The first Falcon adventure, leading to Lightspeed Multiball. • Build: Hit lit yellow shots to raise the jackpot. • Start it: Shoot the center ramp before the timer runs out. • Careful: Drain or run out of time and this multiball is gone for the game.",
               img: "assets/sw-falcon.jpg",
             },
             {
@@ -507,7 +562,7 @@ window.RFPC_CONTENT = {
             {
               name: "Rancor Battle",
               target: "Shot Sequence",
-              detail: "• Goal: Make the shots in order: Luke hole, right orbit, right ramp, center ramp twice, Luke hole, then the Pit. • No timer. • Tip: Making them quickly multiplies the points, up to 3 times.",
+              detail: "• Goal: Make the shots in order: Luke VUK, right orbit, right ramp, center ramp twice, Luke VUK, then the Pit. • No timer. • Tip: Making them quickly multiplies the points, up to 3 times.",
             },
             {
               name: "Sarlacc Escape",
@@ -626,7 +681,7 @@ window.RFPC_CONTENT = {
             {
               name: "JEDI Ball Save",
               target: "Spinners",
-              detail: "• Charge: Spin the spinners to spell J-E-D-I. • Use: On the Premium, when the ball rolls into an outlane, press the action button. A magnet under the flippers tosses it back up.",
+              detail: "• Charge: Spin the spinners to spell J-E-D-I. • Use: On the Premium, when the ball rolls into an outlane, press the action button. A magnet under the flippers tosses it back into play!  Or maybe it really was the Force?",
               img: "assets/sw-yoda.jpg",
             },
           ],
@@ -642,9 +697,9 @@ window.RFPC_CONTENT = {
             {
               name: "Battle of Hoth",
               target: "Droids Target → Luke VUK",
-              detail: "Hit the Droids target in front of the AT-AT to light locks, then shoot the Luke hole. Three locks start it.",
+              detail: "Hit the Droids target in front of the AT-AT to light locks, then shoot the Luke VUK. Three locks start it.",
               objective: "Spell A-T-A-T to bring down the walker.",
-              jackpots: "Hit any lit shot for a jackpot, then the Droids target for a letter. Spell A-T-A-T and the Luke hole pays the Super Jackpot.",
+              jackpots: "Hit any lit shot for a jackpot, then the Droids target for a letter. Spell A-T-A-T and the Luke VUK pays the Super Jackpot.",
               tip: "It’s one of only two multiballs that can run together, with Lightspeed.",
               img: "assets/sw-atat.jpg",
             },
@@ -3898,12 +3953,6 @@ window.RFPC_CONTENT = {
       "title": "Cradle",
       "text": "Holding the ball still against a raised flipper to reset and aim.",
       "footer": "Breathe. Aim. Then flip."
-    },
-    {
-      "type": "Overheard",
-      "title": "",
-      "text": "“I had it. I totally had it. Did you see that?”",
-      "footer": "You’re not mad at the machine. You’re mad at yourself."
     }
   ],
 };
